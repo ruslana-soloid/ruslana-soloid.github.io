@@ -94,6 +94,20 @@ footer{text-align:center;color:var(--on-bg);opacity:.8;font-size:13px;margin-top
 <div class="nav"><button class="back" id="back">← Назад</button><button class="primary" id="next">Далі →</button></div>
 </section>
 
+<section class="card" id="info" hidden>
+<p class="qn">Перш ніж побачити результат</p>
+<h2>Цей тест лише про довжину волосся</h2>
+<p class="lead">Питання стосуються стану самого волосся по довжині, а не шкіри голови.</p>
+<div class="note">
+<b>Якщо турбує шкіра голови</b>
+<p>Сухість, лупа, себорейний дерматит, псоріаз, чутливість, стягнутість, свербіж чи випадіння волосся: у такому разі обов'язковий запис на консультацію для діагностики та подальшого лікування.</p>
+</div>
+<div class="acts">
+<button class="primary" id="show">Показати результат</button>
+<a class="btn ghost" href="https://www.instagram.com/ruslana.soloid/" target="_blank" rel="noopener">Записатися на консультацію</a>
+</div>
+</section>
+
 <section class="card res" id="result" hidden>
 <p class="qn">Попередня рекомендація для вас</p>
 <h2 id="rn"></h2>
@@ -128,18 +142,19 @@ H:{s:"Choco wrap",n:"Шоколадне обгортання",f:"Для куче
 const ORDER="TACKBSMH";
 const Q=[
 {t:"Що робили з вашим волоссям останнім часом?",o:[["Нічого, волосся натуральне",{C:1,A:1}],["Фарбування",{C:2,K:1}],["Освітлення, блонд",{M:3,T:1}],["Випрямлення, кератин чи інша хімія",{T:2,K:1,A:1}]]},
-{t:"Що турбує найбільше?",m:1,o:[["Ламкість і посічені кінчики",{B:3,K:2,A:1}],["Пухнастість, волосся неслухняне",{S:4,B:1}],["Сухість і тьмяність",{A:3,M:1,K:1}],["Тонке, бракує густини",{C:3,M:1}],["Суха чи чутлива шкіра голови",{H:5}]]},
+{t:"Що турбує найбільше?",m:1,o:[["Ламкість і посічені кінчики",{B:3,K:2,A:1}],["Пухнастість, волосся неслухняне",{S:4,B:1}],["Сухість і тьмяність",{A:3,M:1,K:1}],["Тонке, бракує густини",{C:3,M:1}]]},
 {t:"Наскільки, на ваш погляд, волосся пошкоджене?",o:[["Майже здорове",{C:1,S:1,B:1}],["Помірно",{A:2,K:2,M:1}],["Сильно: пористе, плутається",{T:4,K:1}]]},
 {t:"Яке у вас волосся?",o:[["Пряме",{}],["Тонке",{C:2,M:1}],["Пористе, пухнасте",{S:2,T:1,B:1}],["Кучеряве",{H:3}]]},
-{t:"Який результат хочеться?",m:1,o:[["Гладкість без пухнастості",{S:4}],["Відновлення та міцність",{T:2,A:2,K:1}],["Блиск і м'якість",{B:2,M:1,C:1}],["Густина і щільність",{C:3}],["Захист від сонця, праски, хлорованої води",{B:3}],["Живлення кучерів і шкіри голови",{H:3}]]}
+{t:"Який результат хочеться?",m:1,o:[["Гладкість без пухнастості",{S:4}],["Відновлення та міцність",{T:2,A:2,K:1}],["Блиск і м'якість",{B:2,M:1,C:1}],["Густина і щільність",{C:3}],["Захист від сонця, праски, хлорованої води",{B:3}],["Живлення та гарні локони",{H:3}]]}
 ];
 const $=id=>document.getElementById(id);
 let st={step:-1,ans:[]};
 function sel(i){const a=st.ans[i];return Array.isArray(a)?a:a==null?[]:[a]}
-function show(id){for(const s of["intro","quiz","result"])$(s).hidden=s!==id}
+function show(id){for(const s of["intro","quiz","info","result"])$(s).hidden=s!==id}
 function render(){
  if(st.step<0)return show("intro");
- if(st.step>=Q.length)return result();
+ if(st.step===Q.length)return show("info");
+ if(st.step>Q.length)return result();
  show("quiz");
  const q=Q[st.step];
  $("steps").innerHTML=Q.map((_,i)=>`<i class="${i<=st.step?"on":""}"></i>`).join("");
@@ -162,6 +177,7 @@ function result(){
 function go(n){st.step=n;render();window.scrollTo({top:0,behavior:"smooth"})}
 $("start").onclick=()=>{st.ans=[];go(0)};
 $("again").onclick=()=>{st.ans=[];go(0)};
+$("show").onclick=()=>go(Q.length+1);
 $("back").onclick=()=>go(st.step-1);
 $("opts").onclick=e=>{const b=e.target.closest(".opt");if(!b)return;const i=+b.dataset.i;
  if(Q[st.step].m){const a=sel(st.step);st.ans[st.step]=a.includes(i)?a.filter(x=>x!==i):[...a,i];render();return}
