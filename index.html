@@ -34,6 +34,7 @@ h1{font-size:clamp(32px,7vw,44px)}
 h2{font-size:clamp(28px,6vw,38px)}
 p{margin:0 0 14px}
 .muted{color:var(--soft)}
+.hint{color:light-dark(#b3261e,#ff8a80);font-weight:600;font-size:17px}
 button,a.btn{font:600 16px/1.2 Manrope,sans-serif;border-radius:999px;min-height:48px;padding:14px 26px;cursor:pointer;border:0;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
 .primary{background:var(--acc);color:light-dark(#fbf7f0,#262b20)}
 .ghost{background:transparent;color:var(--ink);border:1px solid color-mix(in srgb,var(--ink) 30%,transparent)}
@@ -89,7 +90,7 @@ footer{text-align:center;color:var(--on-bg);opacity:.8;font-size:13px;margin-top
 <div class="steps" id="steps"></div>
 <div class="qn" id="qn"></div>
 <h2 id="qt"></h2>
-<p class="muted" id="hint" hidden>Можна обрати кілька варіантів</p>
+<p class="hint" id="hint" hidden>Можна обрати кілька варіантів</p>
 <div class="opts" id="opts"></div>
 <div class="nav"><button class="back" id="back">← Назад</button><button class="primary" id="next">Далі →</button></div>
 </section>
