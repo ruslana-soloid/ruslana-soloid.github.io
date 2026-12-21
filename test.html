@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тест для волосся</title>
+<meta name="claude:search" content="Короткий тест із п'яти питань, який допомагає клієнту обрати процедуру відновлення волосся у трихореабілітолога. Людина обирає один або кілька варіантів відповіді й отримує попередню рекомендацію однієї з восьми процедур з описом. Спокійний естетичний стиль: шавлієво-зелений фон, світло-бежеві картки, рукописні акценти. Квіз, підбір догляду, hair quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Great+Vibes&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#95a178,#2a2f23);
+--sage-d:light-dark(#6c7857,#a9b48c);
+--card:light-dark(#f3ece0,#3a3f31);
+--card2:light-dark(#e9dfcf,#454a3a);
+--ink:light-dark(#3b3f31,#efe7da);
+--soft:light-dark(#6b6c5c,#c9c2b4);
+--on-bg:light-dark(#fbf7f0,#efe7da);
+--acc:light-dark(#5d6a48,#c6d1a4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{min-height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip;
+background-image:radial-gradient(rgba(255,255,255,.05) 1px,transparent 1px),radial-gradient(rgba(0,0,0,.04) 1px,transparent 1px);background-size:3px 3px,5px 5px;background-position:0 0,1px 2px}
+main{max-width:640px;margin:0 auto;padding:clamp(28px,6vw,64px) max(16px,5vw) 48px}
+.brand{text-align:center;color:var(--on-bg)}
+.back-site{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;margin-bottom:8px;border-radius:999px;background:var(--card);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
+.tsub{margin:0 0 10px;font-style:italic;font-family:"Cormorant Garamond",serif;font-size:21px}
+.script{font-family:"Great Vibes",cursive;font-weight:400;color:var(--sage-d);line-height:1}
+.brand .script{font-size:clamp(64px,16vw,104px);display:block;margin-bottom:4px}
+.brand .who{font-family:"Cormorant Garamond",serif;font-size:24px;font-weight:600;margin:0}
+.brand .role{font-size:14px;opacity:.85;margin:2px 0 0}
+.card{background:var(--card);border-radius:28px;padding:clamp(24px,5vw,40px);margin-top:28px;box-shadow:0 18px 40px -24px rgba(40,45,30,.45)}
+h1,h2{font-family:"Cormorant Garamond",serif;font-weight:600;line-height:1.08;margin:0 0 12px}
+h1{font-size:clamp(32px,7vw,44px)}
+h2{font-size:clamp(28px,6vw,38px)}
+p{margin:0 0 14px}
+.muted{color:var(--soft)}
+.hint{color:light-dark(#b3261e,#ff8a80);font-weight:600;font-size:17px}
+button,a.btn{font:600 16px/1.2 Manrope,sans-serif;border-radius:999px;min-height:48px;padding:14px 26px;cursor:pointer;border:0;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.primary{background:var(--acc);color:light-dark(#fbf7f0,#262b20)}
+.ghost{background:transparent;color:var(--ink);border:1px solid color-mix(in srgb,var(--ink) 30%,transparent)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--sage-d);outline-offset:3px}
+.steps{display:flex;gap:6px;margin-bottom:22px}
+.steps i{flex:1;height:4px;border-radius:4px;background:var(--card2)}
+.steps i.on{background:var(--acc)}
+.qn{font-size:14px;color:var(--soft);margin-bottom:6px}
+.opts{display:grid;gap:10px;margin-top:18px}
+.opt{width:100%;justify-content:flex-start;text-align:left;background:var(--card2);color:var(--ink);border-radius:18px;font-weight:500;padding:16px 20px;border:1px solid transparent;transition:background .2s,border-color .2s}
+.opt:hover{border-color:var(--sage-d)}
+.opt.sel{background:var(--acc);color:light-dark(#fbf7f0,#262b20)}
+.nav{display:flex;justify-content:space-between;margin-top:20px}
+button:disabled{opacity:.45;cursor:default}
+.back{background:none;color:var(--soft);padding:12px 4px;font-weight:500}
+.lead{font-size:17px}
+.hair{display:block;width:100%;height:auto;margin:6px 0 18px}
+.res .script{font-size:clamp(40px,10vw,56px);display:block;margin-bottom:6px}
+.for{font-style:italic;font-family:"Cormorant Garamond",serif;font-size:21px;color:var(--soft);margin-bottom:18px}
+ul{list-style:none;padding:0;margin:0 0 22px}
+li{padding:10px 0 10px 28px;border-top:1px solid var(--card2);position:relative}
+li::before{content:"";position:absolute;left:4px;top:19px;width:10px;height:10px;border-radius:50%;border:1.5px solid var(--acc)}
+.note{background:var(--card2);border-radius:20px;padding:18px 20px;margin:0 0 22px}
+.note b{display:block;font-family:"Cormorant Garamond",serif;font-size:21px;margin-bottom:4px}
+.note p{margin:0;font-size:15px}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+footer{text-align:center;color:var(--on-bg);opacity:.8;font-size:13px;margin-top:28px}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:no-preference){.card{animation:in .35s ease}@keyframes in{from{opacity:0;transform:translateY(8px)}}}
+</style>
+</head>
+<body>
+<main>
+<a class="back-site" href="index.html">← Назад</a>
+<header class="brand">
+<span class="script">Hair test</span>
+<p class="tsub">«Тест, якщо не знаєш, яку процедуру обрати»</p>
+<p class="who">Руслана Солоід</p>
+<p class="role">трихореабілітолог · трихологія, відновлення, фарбування волосся</p>
+</header>
+
+<section class="card" id="intro">
+<svg class="hair" viewBox="0 0 400 90" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" style="color:var(--sage-d)">
+<path d="M10 60 C80 10,140 90,210 45 S330 20,390 50" stroke-width="2"/>
+<path d="M10 70 C90 25,150 95,215 55 S330 32,390 62" stroke-width="1.4" opacity=".7"/>
+<path d="M10 50 C70 2,135 80,205 36 S325 10,390 38" stroke-width="1" opacity=".5"/>
+</svg>
+<h1>Яка процедура підійде саме вашому волоссю?</h1>
+<p class="lead">П'ять коротких питань, близько хвилини. Наприкінці ви побачите процедуру, з якої варто почати.</p>
+<p class="muted">Результат попередній: остаточно процедуру майстер підбере в кріслі, після діагностики волосся.</p>
+<button class="primary" id="start">Почати тест</button>
+</section>
+
+<section class="card" id="quiz" hidden>
+<div class="steps" id="steps"></div>
+<div class="qn" id="qn"></div>
+<h2 id="qt"></h2>
+<p class="hint" id="hint" hidden>Можна обрати кілька варіантів</p>
+<div class="opts" id="opts"></div>
+<div class="nav"><button class="back" id="back">← Назад</button><button class="primary" id="next">Далі →</button></div>
+</section>
+
+<section class="card" id="info" hidden>
+<p class="qn">Перш ніж побачити результат</p>
+<h2>Цей тест лише про довжину волосся</h2>
+<p class="lead">Питання стосуються стану самого волосся по довжині, а не шкіри голови.</p>
+<div class="note">
+<b>Якщо турбує шкіра голови</b>
+<p>Сухість, лупа, себорейний дерматит, псоріаз, чутливість, стягнутість, свербіж чи випадіння волосся: у такому разі обов'язковий запис на консультацію для діагностики та подальшого лікування.</p>
+</div>
+<div class="acts">
+<button class="primary" id="show">Показати результат</button>
+<a class="btn ghost" href="https://ig.me/m/ruslana.soloid" target="_blank" rel="noopener">Записатися на консультацію</a>
+</div>
+</section>
+
+<section class="card res" id="result" hidden>
+<p class="qn">Попередня рекомендація для вас</p>
+<h2 id="rn"></h2>
+<p class="for" id="rf"></p>
+<ul id="rl"></ul>
+<div class="note">
+<b>Це попередній результат</b>
+<p>Тест орієнтується лише на ваші відповіді. Остаточно процедуру майстер підбере в кріслі, після діагностики стану волосся та шкіри голови.</p>
+</div>
+<div class="acts">
+<a class="btn primary" id="book" href="index.html#booking">Записатися онлайн</a>
+<a class="btn ghost" href="https://ig.me/m/ruslana.soloid" target="_blank" rel="noopener">Написати в Direct</a>
+<button class="ghost" id="again">Пройти ще раз</button>
+</div>
+<p class="muted" style="margin:14px 0 0;font-size:14px">Instagram: <a href="https://www.instagram.com/ruslana.soloid/" target="_blank" rel="noopener" style="color:inherit">@ruslana.soloid</a></p>
+</section>
+
+<footer><a href="index.html" style="color:inherit">Онлайн-запис</a> · <a href="shop.html" style="color:inherit">Догляд вдома</a> · <a href="https://www.instagram.com/ruslana.soloid/" target="_blank" rel="noopener" style="color:inherit">Instagram</a></footer>
+</main>
+
+<script>
+{
+const P={
+T:{s:"Total",n:"Тотальна реконструкція",f:"Для сильно пошкодженого, тьмяного, пористого волосся",l:["Комплексна амінокислотна і ліпідна реконструкція, яка відновлює й регенерує структуру волосся","Вітамін B5 повертає блиск, глибоко зволожує, запобігає посіченим кінчикам","Кераміди зберігають волосся зволоженим і еластичним","Ліпосоми відновлюють волосся на рівні кортексу: воно одразу сильніше й м'якше"]},
+A:{s:"Amino",n:"Амінокислотна реконструкція",f:"Для ламкого, тьмяного, сухого, пошкодженого волосся",l:["Інтенсивне відновлення кутикули та внутрішньої структури волосся","Низькомолекулярні незамінні амінокислоти глибоко проникають у волокно","Зменшує статику та створює дихаючу плівку, що допомагає регенерації","Ефект ущільнення без обтяження"]},
+C:{s:"Cold botox",n:"Холодний ботокс",f:"Для всіх типів волосся та всіх ступенів пошкодження",l:["Комплекс 11 амінокислот створює білковий каркас для міцності волосини","Сприяє збільшенню густини та щільності волосся","Додає зволоження, м'якість, блиск і еластичність","Подовжує стійкість кольору"]},
+K:{s:"Active Boost",n:"Active Boost",f:"Для сухого та пошкодженого волосся",l:["Багато білка: гідролізований кератин, вівсяний і пшеничний протеїни","Надає еластичність, блиск і міцність","Відновлює ліпідні шари та утворює захисну мембрану","Допомагає впоратися з посіченими кінчиками"]},
+B:{s:"Butter Glow",n:"Butter Glow",f:"Для ламкого, пошкодженого волосся з посіченими кінчиками",l:["Захисна плівка від УФ-променів, погоди, хлорованої води, а також термозахист","Гідролізований кератин глибоко проникає й відновлює","Прибирає невелику пухнастість і ущільнює волосся","Максимально живить і повертає потрібний рівень вологи"]},
+S:{s:"Smooth Control",n:"Smooth Control",f:"Контроль пухнастості без шкоди для волосся",l:["Без розриву дисульфідних зв'язків і без пошкодження структури","Контроль пухнастості, гладкість і блиск","Захисна біополімерна плівка","Тривалий ефект дисципліни: м'якість і керованість щодня"]},
+M:{s:"Molecular",n:"Molecular Cocktail",f:"Для всіх типів волосся, особливо для блондинок",l:["Глибоко зволожує сухе, пошкоджене та стоншене волосся","Працює у двох шарах: всередині та на поверхні волосини","Виводить залишки важких металів після хімічних процедур, стайлінгу, води","Рослинні протеїни відновлюють, зміцнюють, ущільнюють і дають блиск"]},
+H:{s:"Choco wrap",n:"Шоколадне обгортання",f:"Для кучерявого, пористого, сухого волосся та шкіри голови",l:["П'ять олій інтенсивно живлять, дають м'якість і еластичність","Підкреслює й формує локони, полегшує розчісування","Заспокоює подразнену шкіру, відновлює гідроліпідний баланс","Аромат шоколаду перетворює процедуру на справжній ритуал"]}
+};
+const ORDER="TACKBSMH";
+const Q=[
+{t:"Що робили з вашим волоссям останнім часом?",o:[["Нічого, волосся натуральне",{C:1,A:1}],["Фарбування",{C:2,K:1}],["Освітлення, блонд",{M:3,T:1}],["Випрямлення, кератин чи інша хімія",{T:2,K:1,A:1}]]},
+{t:"Що турбує найбільше?",m:1,o:[["Ламкість і посічені кінчики",{B:3,K:2,A:1}],["Пухнастість, волосся неслухняне",{S:4,B:1}],["Сухість і тьмяність",{A:3,M:1,K:1}],["Тонке, бракує густини",{C:3,M:1}]]},
+{t:"Наскільки, на ваш погляд, волосся пошкоджене?",o:[["Майже здорове",{C:1,S:1,B:1}],["Помірно",{A:2,K:2,M:1}],["Сильно: пористе, плутається",{T:4,K:1}]]},
+{t:"Яке у вас волосся?",o:[["Пряме",{}],["Тонке",{C:2,M:1}],["Пористе, пухнасте",{S:2,T:1,B:1}],["Кучеряве",{H:3}]]},
+{t:"Який результат хочеться?",m:1,o:[["Гладкість без пухнастості",{S:4}],["Відновлення та міцність",{T:2,A:2,K:1}],["Блиск і м'якість",{B:2,M:1,C:1}],["Густина і щільність",{C:3}],["Зупинити ламкість волосся",{B:3}],["Живлення та пружні локони",{H:3}]]}
+];
+const $=id=>document.getElementById(id);
+let st={step:-1,ans:[]};
+function sel(i){const a=st.ans[i];return Array.isArray(a)?a:a==null?[]:[a]}
+function show(id){for(const s of["intro","quiz","info","result"])$(s).hidden=s!==id}
+function render(){
+ if(st.step<0)return show("intro");
+ if(st.step===Q.length)return show("info");
+ if(st.step>Q.length)return result();
+ show("quiz");
+ const q=Q[st.step];
+ $("steps").innerHTML=Q.map((_,i)=>`<i class="${i<=st.step?"on":""}"></i>`).join("");
+ $("qn").textContent=`Питання ${st.step+1} з ${Q.length}`;
+ const a=sel(st.step);
+ $("qt").textContent=q.t;
+ $("hint").hidden=!q.m;
+ $("next").hidden=false;$("next").disabled=!a.length;$("back").style.visibility=st.step?"visible":"hidden";
+ $("opts").innerHTML=q.o.map((o,i)=>`<button class="opt${a.includes(i)?" sel":""}" data-i="${i}" aria-pressed="${a.includes(i)}">${o[0]}</button>`).join("");
+}
+function result(){
+ const sc={};for(const k of ORDER)sc[k]=0;
+ Q.forEach((q,i)=>{for(const a of sel(i)){const w=q.o[a]?.[1]||{};for(const k in w)sc[k]+=w[k]}});
+ let best=ORDER[0];for(const k of ORDER)if(sc[k]>sc[best])best=k;
+ const p=P[best];
+ $("book").href="index.html?proc="+({T:"total",A:"amino",C:"botox",K:"boost",B:"butter",S:"smooth",M:"molecular",H:"choco"})[best]+"#booking";
+ $("rn").textContent=p.n;$("rf").textContent=p.f;
+ $("rl").innerHTML=p.l.map(x=>`<li>${x}</li>`).join("");
+ show("result");
+}
+function go(n){st.step=n;render();window.scrollTo({top:0,behavior:"smooth"})}
+$("start").onclick=()=>{st.ans=[];go(0)};
+$("again").onclick=()=>{st.ans=[];go(0)};
+$("show").onclick=()=>go(Q.length+1);
+$("back").onclick=()=>go(st.step-1);
+$("opts").onclick=e=>{const b=e.target.closest(".opt");if(!b)return;const i=+b.dataset.i;
+ if(Q[st.step].m){const a=sel(st.step);st.ans[st.step]=a.includes(i)?a.filter(x=>x!==i):[...a,i];render();return}
+ st.ans[st.step]=[i];b.classList.add("sel");setTimeout(()=>go(st.step+1),180)};
+$("next").onclick=()=>{if(sel(st.step).length)go(st.step+1)};
+window.claude?.hot?.snapshot?.(()=>st);
+const boot=d=>{if(d&&Array.isArray(d.ans))st=d;render()};
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>

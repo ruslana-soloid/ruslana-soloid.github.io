@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Догляд вдома · Руслана Солоід</title>
+<meta name="description" content="Домашній догляд для волосся і шкіри голови від трихореабілітолога Руслани Солоід. Самовивіз у Дніпрі або Нова пошта.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&family=Manrope:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="demo-bar" id="demo-bar" hidden>Демо-режим: замовлення зберігаються лише у вашому браузері. Кабінет майстра — <a href="admin.html"><b>тут</b></a>, пароль <b>demo</b></div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="index.html">Ruslana Soloid</a>
+    <nav class="nav">
+      <a href="index.html#price">Послуги</a>
+      <a href="test.html">Тест</a>
+      <a href="shop.html" aria-current="page">Догляд вдома</a>
+      <a href="index.html#contacts">Контакти</a>
+    </nav>
+    <a class="btn sm" href="#cart">Кошик <span class="cnt" data-count>0</span></a>
+  </div>
+  <nav class="tabs wrap" aria-label="Розділи">
+    <a href="index.html">Запис</a>
+    <a href="shop.html" aria-current="page">Догляд вдома</a>
+    <a href="test.html">Тест</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero shop-hero">
+    <div class="wrap">
+      <div>
+        <p class="script">Home care</p>
+        <h1>Догляд вдома</h1>
+        <p class="lead">Засоби, які я підбираю клієнтам після процедур і консультацій. Додайте в кошик і оформіть замовлення: самовивіз у Дніпрі або Новою поштою.</p>
+        <p class="hint-line">Не знаєте, що підійде саме вам? Запишіться на <a href="index.html?proc=consult-online#booking">онлайн консультацію з підбору домашнього догляду</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="shop">
+    <div class="wrap">
+      <p class="ex-note" id="ex-note" hidden></p>
+      <div class="prod-grid" id="prod-grid"></div>
+    </div>
+  </section>
+
+  <section class="cart-sec" id="cart">
+    <div class="wrap">
+      <h2>Кошик</h2>
+      <div class="cart-box">
+        <div id="cart-list"></div>
+        <form id="order-form" novalidate hidden>
+          <h3>Оформлення замовлення</h3>
+          <div class="bk-form">
+            <label class="f">Прізвище<input name="lastName" autocomplete="family-name" required maxlength="60"></label>
+            <label class="f">Імʼя<input name="firstName" autocomplete="given-name" required maxlength="60"></label>
+            <label class="f full">Телефон<input name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+380" required maxlength="20"></label>
+          </div>
+          <fieldset class="deliv">
+            <legend>Доставка</legend>
+            <label class="radio"><input type="radio" name="delivery" value="pickup" checked><span><b>Самовивіз</b><small>Дніпро, адресу надішлю після підтвердження</small></span></label>
+            <label class="radio"><input type="radio" name="delivery" value="np"><span><b>Нова пошта</b><small>за тарифами перевізника</small></span></label>
+          </fieldset>
+          <div class="bk-form" id="np-fields" hidden>
+            <label class="f">Місто<input name="city" autocomplete="address-level2" maxlength="60"></label>
+            <label class="f">Відділення або поштомат<input name="branch" maxlength="80" placeholder="№ 12"></label>
+          </div>
+          <label class="f">Коментар <span>(необовʼязково)</span><textarea name="comment" maxlength="400"></textarea></label>
+          <p class="err" id="order-err" hidden></p>
+          <button class="btn" type="submit" id="order-btn">Оформити замовлення</button>
+          <p class="consent">Оплата після підтвердження замовлення: Руслана звʼяжеться з вами, щоб уточнити наявність і реквізити.</p>
+        </form>
+        <div class="done" id="order-done" hidden>
+          <div class="tick">✓</div>
+          <h3>Замовлення прийнято</h3>
+          <p id="order-done-text"></p>
+          <a class="btn ghost" href="shop.html">Повернутися до каталогу</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<a class="cart-bar" id="cart-bar" href="#cart" hidden><span>Кошик · <b data-count>0</b></span><b id="bar-sum"></b></a>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year"></span> Руслана Солоід · трихореабілітолог</span>
+    <a href="admin.html">Вхід для майстра</a>
+  </div>
+</footer>
+
+<script src="assets/config.js"></script>
+<script src="assets/slots.js"></script>
+<script src="assets/api.js"></script>
+<script src="assets/shop.js"></script>
+</body>
+</html>
