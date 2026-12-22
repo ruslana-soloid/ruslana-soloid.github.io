@@ -197,7 +197,9 @@ window.CONFIG = {
     { id: 'dv-mi-primer', cat: ['style', 'heat'], name: 'More Inside BLOW DRY PRIMER', brand: 'Davines · More Inside', volume: '100 мл', price: 700, img: 'img/shop/davines-more-inside-blow-dry-primer.jpg',
       desc: 'Спрей-праймер для підготовки волосся до укладки феном. Дає обʼєм, щільність і легку текстуру, скорочує час сушіння, захищає від температури й вологи, зберігає мʼякість і рухливість волосся.' },
     { id: 'dv-mi-curl-serum', cat: ['style', 'leave'], name: 'More Inside CURL BUILDING SERUM', brand: 'Davines · More Inside', volume: '250 мл', price: 930, img: 'img/shop/davines-more-inside-curl-serum.jpg',
-      desc: 'Сироватка для чітких, пружних і еластичних локонів без ефекту жорсткості. Підкреслює природну форму завитків, дає довготривалу рухливу фіксацію, контролює пухнастість, дарує блиск і мʼякість без обтяження.' }
+      desc: 'Сироватка для чітких, пружних і еластичних локонів без ефекту жорсткості. Підкреслює природну форму завитків, дає довготривалу рухливу фіксацію, контролює пухнастість, дарує блиск і мʼякість без обтяження.' },
+    { id: 'dv-mi-shimmer', cat: 'style', name: 'More Inside SHIMMERING MIST', brand: 'Davines · More Inside', volume: '200 мл', price: 885, img: 'img/shop/davines-more-inside-shimmering-mist.jpg',
+      desc: 'Мерехтливий спрей для екстраблиску й завершення укладки. Легка формула миттєво підкреслює сяйво, не обтяжує й не залишає жирного ефекту. Фінальний штрих для будь-якої укладки — від природної до святкової.' }
   ]
 };
 
