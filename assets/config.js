@@ -199,7 +199,9 @@ window.CONFIG = {
     { id: 'dv-mi-curl-serum', cat: ['style', 'leave'], name: 'More Inside CURL BUILDING SERUM', brand: 'Davines · More Inside', volume: '250 мл', price: 930, img: 'img/shop/davines-more-inside-curl-serum.jpg',
       desc: 'Сироватка для чітких, пружних і еластичних локонів без ефекту жорсткості. Підкреслює природну форму завитків, дає довготривалу рухливу фіксацію, контролює пухнастість, дарує блиск і мʼякість без обтяження.' },
     { id: 'dv-mi-shimmer', cat: 'style', name: 'More Inside SHIMMERING MIST', brand: 'Davines · More Inside', volume: '200 мл', price: 885, img: 'img/shop/davines-more-inside-shimmering-mist.jpg',
-      desc: 'Мерехтливий спрей для екстраблиску й завершення укладки. Легка формула миттєво підкреслює сяйво, не обтяжує й не залишає жирного ефекту. Фінальний штрих для будь-якої укладки — від природної до святкової.' }
+      desc: 'Мерехтливий спрей для екстраблиску й завершення укладки. Легка формула миттєво підкреслює сяйво, не обтяжує й не залишає жирного ефекту. Фінальний штрих для будь-якої укладки — від природної до святкової.' },
+    { id: 'dv-mi-relaxing', cat: ['style', 'leave'], name: 'More Inside RELAXING MOISTURIZING Fluid', brand: 'Davines · More Inside', volume: '125 мл', price: 775, img: 'img/shop/davines-more-inside-relaxing-fluid.jpg',
+      desc: 'Розгладжувальний зволожувальний флюїд для гладких, контрольованих укладок із природним виглядом. Зволожує, приборкує пухнастість, полегшує укладку, зберігає мʼякість, рухливість і природний блиск без обтяження.' }
   ]
 };
 
