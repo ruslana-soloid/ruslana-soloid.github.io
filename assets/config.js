@@ -203,7 +203,9 @@ window.CONFIG = {
     { id: 'dv-mi-relaxing', cat: ['style', 'leave'], name: 'More Inside RELAXING MOISTURIZING Fluid', brand: 'Davines · More Inside', volume: '125 мл', price: 775, img: 'img/shop/davines-more-inside-relaxing-fluid.jpg',
       desc: 'Розгладжувальний зволожувальний флюїд для гладких, контрольованих укладок із природним виглядом. Зволожує, приборкує пухнастість, полегшує укладку, зберігає мʼякість, рухливість і природний блиск без обтяження.' },
     { id: 'dv-mi-strong-gel', cat: 'style', name: 'More Inside STRONG HOLD CREAM Gel', brand: 'Davines · More Inside', volume: '125 мл', price: 775, img: 'img/shop/davines-more-inside-strong-hold-gel.jpg',
-      desc: 'Крем-гель для чітких, стійких укладок із глянцевим фінішем. Поєднує фіксацію гелю та мʼякість крему: формує зачіску, підкреслює текстуру, дарує блиск без жорсткості. Для гладких укладок і ефекту «мокрого волосся».' }
+      desc: 'Крем-гель для чітких, стійких укладок із глянцевим фінішем. Поєднує фіксацію гелю та мʼякість крему: формує зачіску, підкреслює текстуру, дарує блиск без жорсткості. Для гладких укладок і ефекту «мокрого волосся».' },
+    { id: 'dv-mi-dry-sh', cat: ['style', 'shampoo'], name: 'More Inside INVISIBLE DRY SHAMPOO', brand: 'Davines · More Inside', volume: '250 мл', price: 1240, img: 'img/shop/davines-more-inside-dry-shampoo.jpg',
+      desc: 'Сухий шампунь для швидкого очищення без води. Миттєво освіжає зачіску, поглинає надлишок себуму, додає легкий обʼєм і текстуру. Не залишає видимих слідів і продовжує свіжість укладки між миттям.' }
   ]
 };
 
