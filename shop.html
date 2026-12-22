@@ -46,8 +46,13 @@
   <section class="shop">
     <div class="wrap">
       <p class="ex-note" id="ex-note" hidden></p>
+      <div class="shop-search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <input type="search" id="shop-q" placeholder="Пошук: назва, лінійка, проблема (лупа, обʼєм, кучері…)" aria-label="Пошук засобів" autocomplete="off" enterkeyhint="search">
+      </div>
       <div class="cat-tabs" id="cat-tabs" role="tablist" aria-label="Категорії"></div>
       <div class="prod-grid" id="prod-grid"></div>
+      <p class="shop-empty" id="shop-empty" hidden></p>
     </div>
   </section>
 

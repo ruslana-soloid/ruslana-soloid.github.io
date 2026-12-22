@@ -34,8 +34,29 @@
   }
   const inCat = (p) => curCat === 'all' || [].concat(p.cat || []).includes(curCat);
 
+  // Пошук: без регістру, апострофів і з транслітом (можна писати «момо» або «momo»)
+  const TR = { а:'a',б:'b',в:'v',г:'h',ґ:'g',д:'d',е:'e',є:'ie',ж:'zh',з:'z',и:'y',і:'i',ї:'i',й:'i',к:'k',л:'l',м:'m',н:'n',о:'o',п:'p',р:'r',с:'s',т:'t',у:'u',ф:'f',х:'kh',ц:'ts',ч:'ch',ш:'sh',щ:'shch',ь:'',ю:'iu',я:'ia',ы:'y',э:'e',ё:'e',ъ:'' };
+  const norm = (s) => String(s || '').toLowerCase().replace(/[ʼ'’`"«»]/g, '').replace(/[^0-9a-zа-яіїєґёыэъ]+/g, ' ').trim();
+  const lat = (s) => s.replace(/[а-яіїєґёыэъ]/g, ch => TR[ch] ?? ch).replace(/kh/g, 'h').replace(/y/g, 'i');
+  const catName = (id) => (CATS.find(c => c.id === id) || {}).name || '';
+  P.forEach(p => {
+    const t = norm([p.name, p.brand, p.desc, p.opts.map(o => o.volume).join(' '), [].concat(p.cat || []).map(catName).join(' ')].join(' '));
+    p._q = ' ' + t + ' ' + lat(t);
+  });
+  let query = '';
+  // слово шукаємо з початку слів у тексті; закінчення відкидаємо («лупа» знайде «лупою»)
+  const stem = (w) => w.length >= 4 ? w.replace(/[аеєиіїоуюяьйaeiouy]+$/, '') || w : w;
+  const words = () => norm(query).split(' ').filter(Boolean).map(stem);
+  const inQuery = (p) => words().every(w => p._q.includes(' ' + w) || p._q.includes(' ' + lat(w)));
+
   function grid() {
-    $('#prod-grid').innerHTML = P.filter(inCat).map(p => {
+    const list = P.filter(p => inCat(p) && inQuery(p));
+    const em = $('#shop-empty');
+    if (em) {
+      em.hidden = !!list.length;
+      if (!list.length) em.innerHTML = 'Нічого не знайдено' + (query ? ' за запитом «' + esc(query.trim()) + '»' : '') + '. Спробуйте інше слово або <a href="' + esc(C.directUrl) + '" target="_blank" rel="noopener">напишіть мені в Direct</a>: підберу засіб.';
+    }
+    $('#prod-grid').innerHTML = list.map(p => {
       const si = sel[p.id] || 0, o = p.opts[si], k = p.id + '@' + si, q = cart[k] || 0;
       const multi = p.opts.length > 1;
       return '<article class="prod">' +
@@ -105,6 +126,13 @@
     cart = {}; save(); grid(); cartView();
     $('#cart-list').hidden = true; f.hidden = true; $('#order-done').hidden = false;
     $('#cart').scrollIntoView({ behavior: 'smooth' });
+  });
+
+  const qi = $('#shop-q');
+  if (qi) qi.addEventListener('input', () => {
+    query = qi.value;
+    if (query.trim() && curCat !== 'all') { curCat = 'all'; try { history.replaceState(null, '', location.pathname); } catch (x) { /* file:// */ } tabs(); }
+    grid();
   });
 
   tabs(); grid(); cartView();
