@@ -69,7 +69,8 @@ window.CONFIG = {
     { id: 'balm', name: 'Бальзами' },
     { id: 'mask', name: 'Маски' },
     { id: 'heat', name: 'Термозахист' },
-    { id: 'leave', name: 'Незмивний догляд' }
+    { id: 'leave', name: 'Незмивний догляд' },
+    { id: 'scalp', name: 'Шкіра голови' }
   ],
   products: [
     { id: 'dv-calming-sh', cat: 'shampoo', name: 'Naturaltech CALMING шампунь', brand: 'Davines', options: [{ volume: '250 мл', price: 930 }, { volume: '100 мл', price: 620 }], img: 'img/shop/davines-calming-shampoo.jpg',
@@ -170,12 +171,14 @@ window.CONFIG = {
       desc: 'Живильний кондиціонер швидкої дії для фарбованого, освітленого й пошкодженого волосся. Швидко розплутує, зменшує сухість, повертає гладкість і шовковистість, дарує мʼякість і блиск без обтяження.' },
     { id: 'dv-volu-spray', cat: ['heat', 'leave'], name: 'VOLU спрей для обʼєму', brand: 'Davines · Essential Haircare', volume: '250 мл', price: 1290, img: 'img/shop/davines-volu-spray.jpg',
       desc: 'Невагомий спрей для тонкого й нормального волосся. Піднімає пасма від коренів і тримає обʼєм до 72 годин без обтяження та склеювання, зберігає мʼякість і блиск. Термозахист до 230°C.' },
-    { id: 'dv-solu-scrub', cat: 'shampoo', name: 'SOLU скраб з морською сіллю', brand: 'Davines · Essential Haircare', options: [{ volume: '75 мл', price: 585 }, { volume: '250 мл', price: null }], img: 'img/shop/davines-solu-scrub.jpg', // [УТОЧНИТИ] ціну 250 мл
+    { id: 'dv-solu-scrub', cat: ['shampoo', 'scalp'], name: 'SOLU скраб з морською сіллю', brand: 'Davines · Essential Haircare', options: [{ volume: '75 мл', price: 585 }, { volume: '250 мл', price: null }], img: 'img/shop/davines-solu-scrub.jpg', // [УТОЧНИТИ] ціну 250 мл
       desc: 'Скраб-шампунь для глибокого очищення шкіри голови й волосся. Морська сіль і частинки жожоба делікатно відлущують, видаляють залишки засобів для укладки й забруднення. Волосся легке й розсипчасте, шкіра голови свіжа.' },
     { id: 'dv-love-curl-cowash', cat: 'shampoo', name: 'LOVE CURL очищувальний крем (Co-wash)', brand: 'Davines · Essential Haircare', volume: '500 мл', price: 1590, img: 'img/shop/davines-love-curl-cowash.jpg',
       desc: 'Делікатний очищувальний крем для кучерявого й хвилястого волосся: очищення і кондиціонування в одному засобі. Мʼяко очищає, не пересушує, приборкує пухнастість, робить кучері мʼякими, пружними й блискучими. Можна використовувати замість шампуню кожне третє миття.' },
     { id: 'dv-renewing-cond', cat: 'balm', name: 'RENEWING кондиціонер', brand: 'Davines · Naturaltech', options: [{ volume: '250 мл', price: 1165 }, { volume: '60 мл', price: null }], img: 'img/shop/davines-renewing-conditioner.jpg', // [УТОЧНИТИ] ціну 60 мл
-      desc: 'Відновлювальний кондиціонер для всіх типів волосся і шкіри голови, подовжує життєвий цикл волосся. Інтенсивно зволожує й живить, стимулює шкіру голови, робить волосся мʼяким, еластичним і блискучим без обтяження.' }
+      desc: 'Відновлювальний кондиціонер для всіх типів волосся і шкіри голови, подовжує життєвий цикл волосся. Інтенсивно зволожує й живить, стимулює шкіру голови, робить волосся мʼяким, еластичним і блискучим без обтяження.' },
+    { id: 'dv-energizing-gel', cat: 'scalp', name: 'ENERGIZING гель проти випадіння', brand: 'Davines · Naturaltech', volume: '150 мл', price: 1240, img: 'img/shop/davines-energizing-gel.jpg',
+      desc: 'Енергетичний гель для ослабленої шкіри голови й тонкого волосся, схильного до випадіння. Живить і стимулює шкіру голови, активізує мікроциркуляцію, зміцнює волосяні фолікули. Легка текстура швидко вбирається й не обтяжує.' }
   ]
 };
 
