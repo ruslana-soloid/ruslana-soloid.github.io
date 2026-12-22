@@ -70,7 +70,8 @@ window.CONFIG = {
     { id: 'mask', name: 'Маски' },
     { id: 'heat', name: 'Термозахист' },
     { id: 'leave', name: 'Незмивний догляд' },
-    { id: 'scalp', name: 'Шкіра голови' }
+    { id: 'scalp', name: 'Шкіра голови' },
+    { id: 'style', name: 'Стайлінг' }
   ],
   products: [
     { id: 'dv-calming-sh', cat: 'shampoo', name: 'Naturaltech CALMING шампунь', brand: 'Davines', options: [{ volume: '250 мл', price: 930 }, { volume: '100 мл', price: 620 }], img: 'img/shop/davines-calming-shampoo.jpg',
@@ -192,7 +193,11 @@ window.CONFIG = {
     { id: 'dv-nourishing-pak', cat: 'mask', name: 'NOURISHING Hair Building Pak маска', brand: 'Davines · Naturaltech', volume: '60 мл', price: 620, img: 'img/shop/davines-nourishing-pak.jpg',
       desc: 'Живильна маска для реструктуризації сухого й пошкодженого волосся після фарбування, термо- та механічного впливу. Відновлює структуру по довжині, підвищує щільність і еластичність, робить пасма міцними, гладкими й живими.' },
     { id: 'dv-nourishing-cond', cat: 'balm', name: 'NOURISHING кондиціонер «Вегетаріанське диво»', brand: 'Davines · Naturaltech', volume: '60 мл', price: null, img: 'img/shop/davines-nourishing-vegetarian-conditioner.jpg', // [УТОЧНИТИ] ціну
-      desc: 'Живильний зволожувальний кондиціонер для сухого, ослабленого й ламкого волосся. Швидко повертає мʼякість і еластичність, робить волосся слухняним і гладким, значно полегшує розчісування.' }
+      desc: 'Живильний зволожувальний кондиціонер для сухого, ослабленого й ламкого волосся. Швидко повертає мʼякість і еластичність, робить волосся слухняним і гладким, значно полегшує розчісування.' },
+    { id: 'dv-mi-primer', cat: ['style', 'heat'], name: 'More Inside BLOW DRY PRIMER', brand: 'Davines · More Inside', volume: '100 мл', price: 700, img: 'img/shop/davines-more-inside-blow-dry-primer.jpg',
+      desc: 'Спрей-праймер для підготовки волосся до укладки феном. Дає обʼєм, щільність і легку текстуру, скорочує час сушіння, захищає від температури й вологи, зберігає мʼякість і рухливість волосся.' },
+    { id: 'dv-mi-curl-serum', cat: ['style', 'leave'], name: 'More Inside CURL BUILDING SERUM', brand: 'Davines · More Inside', volume: '250 мл', price: 930, img: 'img/shop/davines-more-inside-curl-serum.jpg',
+      desc: 'Сироватка для чітких, пружних і еластичних локонів без ефекту жорсткості. Підкреслює природну форму завитків, дає довготривалу рухливу фіксацію, контролює пухнастість, дарує блиск і мʼякість без обтяження.' }
   ]
 };
 
