@@ -205,7 +205,9 @@ window.CONFIG = {
     { id: 'dv-mi-strong-gel', cat: 'style', name: 'More Inside STRONG HOLD CREAM Gel', brand: 'Davines · More Inside', volume: '125 мл', price: 775, img: 'img/shop/davines-more-inside-strong-hold-gel.jpg',
       desc: 'Крем-гель для чітких, стійких укладок із глянцевим фінішем. Поєднує фіксацію гелю та мʼякість крему: формує зачіску, підкреслює текстуру, дарує блиск без жорсткості. Для гладких укладок і ефекту «мокрого волосся».' },
     { id: 'dv-mi-dry-sh', cat: ['style', 'shampoo'], name: 'More Inside INVISIBLE DRY SHAMPOO', brand: 'Davines · More Inside', volume: '250 мл', price: 1240, img: 'img/shop/davines-more-inside-dry-shampoo.jpg',
-      desc: 'Сухий шампунь для швидкого очищення без води. Миттєво освіжає зачіску, поглинає надлишок себуму, додає легкий обʼєм і текстуру. Не залишає видимих слідів і продовжує свіжість укладки між миттям.' }
+      desc: 'Сухий шампунь для швидкого очищення без води. Миттєво освіжає зачіску, поглинає надлишок себуму, додає легкий обʼєм і текстуру. Не залишає видимих слідів і продовжує свіжість укладки між миттям.' },
+    { id: 'dv-detox-sh', cat: ['shampoo', 'scalp'], name: 'DETOXIFYING шампунь-скраб', brand: 'Davines · Naturaltech', volume: '100 мл', price: 620, img: 'img/shop/davines-detoxifying-scrub-shampoo.jpg',
+      desc: 'Детокс шампунь-скраб для атонічної шкіри голови, схильної до накопичення забруднень. Мʼякі частинки делікатно відлущують, видаляють надлишок себуму й залишки стайлінгу, активізують мікроциркуляцію. Волосся легке й свіже.' }
   ]
 };
 
