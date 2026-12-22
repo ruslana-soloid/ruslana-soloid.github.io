@@ -22,8 +22,20 @@
   // Заглушка фото: флакон у кольорах сайту
   const bottle = '<svg viewBox="0 0 120 150" aria-hidden="true"><ellipse cx="60" cy="140" rx="34" ry="6" fill="#00000018"/><rect x="34" y="44" width="52" height="94" rx="14" fill="#f3ece0"/><rect x="34" y="44" width="16" height="94" rx="8" fill="#ffffff80"/><rect x="48" y="22" width="24" height="24" rx="4" fill="#6c7857"/><rect x="44" y="78" width="32" height="28" rx="3" fill="#95a178"/></svg>';
 
+  // Вкладки категорій
+  const CATS = (C.shopCats || []).filter(c => P.some(p => [].concat(p.cat || []).includes(c.id)));
+  let curCat = 'all';
+  try { const h = decodeURIComponent(location.hash.slice(1)); if (CATS.some(c => c.id === h)) curCat = h; } catch (e) { /* ігноруємо */ }
+  function tabs() {
+    const el = $('#cat-tabs'); if (!el) return;
+    el.hidden = !CATS.length;
+    el.innerHTML = [{ id: 'all', name: 'Усі' }].concat(CATS).map(c =>
+      '<button type="button" role="tab" class="cat-b' + (c.id === curCat ? ' on' : '') + '" aria-selected="' + (c.id === curCat) + '" data-cat="' + esc(c.id) + '">' + esc(c.name) + '</button>').join('');
+  }
+  const inCat = (p) => curCat === 'all' || [].concat(p.cat || []).includes(curCat);
+
   function grid() {
-    $('#prod-grid').innerHTML = P.map(p => {
+    $('#prod-grid').innerHTML = P.filter(inCat).map(p => {
       const si = sel[p.id] || 0, o = p.opts[si], k = p.id + '@' + si, q = cart[k] || 0;
       const multi = p.opts.length > 1;
       return '<article class="prod">' +
@@ -58,6 +70,8 @@
   function setQty(id, q) { if (q <= 0) delete cart[id]; else cart[id] = Math.min(99, q); save(); grid(); cartView(); }
 
   document.addEventListener('click', (e) => {
+    const cb = e.target.closest('[data-cat]');
+    if (cb) { curCat = cb.dataset.cat; try { history.replaceState(null, '', curCat === 'all' ? location.pathname : '#' + curCat); } catch (x) { /* file:// */ } tabs(); grid(); return; }
     const vb = e.target.closest('[data-vol]');
     if (vb) { sel[vb.dataset.vol] = +vb.dataset.i; grid(); return; }
     const a = e.target.closest('[data-add]'), i = e.target.closest('[data-inc]'), d = e.target.closest('[data-dec]');
@@ -93,5 +107,5 @@
     $('#cart').scrollIntoView({ behavior: 'smooth' });
   });
 
-  grid(); cartView();
+  tabs(); grid(); cartView();
 })();
