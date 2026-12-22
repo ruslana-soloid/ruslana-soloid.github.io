@@ -201,7 +201,9 @@ window.CONFIG = {
     { id: 'dv-mi-shimmer', cat: 'style', name: 'More Inside SHIMMERING MIST', brand: 'Davines · More Inside', volume: '200 мл', price: 885, img: 'img/shop/davines-more-inside-shimmering-mist.jpg',
       desc: 'Мерехтливий спрей для екстраблиску й завершення укладки. Легка формула миттєво підкреслює сяйво, не обтяжує й не залишає жирного ефекту. Фінальний штрих для будь-якої укладки — від природної до святкової.' },
     { id: 'dv-mi-relaxing', cat: ['style', 'leave'], name: 'More Inside RELAXING MOISTURIZING Fluid', brand: 'Davines · More Inside', volume: '125 мл', price: 775, img: 'img/shop/davines-more-inside-relaxing-fluid.jpg',
-      desc: 'Розгладжувальний зволожувальний флюїд для гладких, контрольованих укладок із природним виглядом. Зволожує, приборкує пухнастість, полегшує укладку, зберігає мʼякість, рухливість і природний блиск без обтяження.' }
+      desc: 'Розгладжувальний зволожувальний флюїд для гладких, контрольованих укладок із природним виглядом. Зволожує, приборкує пухнастість, полегшує укладку, зберігає мʼякість, рухливість і природний блиск без обтяження.' },
+    { id: 'dv-mi-strong-gel', cat: 'style', name: 'More Inside STRONG HOLD CREAM Gel', brand: 'Davines · More Inside', volume: '125 мл', price: 775, img: 'img/shop/davines-more-inside-strong-hold-gel.jpg',
+      desc: 'Крем-гель для чітких, стійких укладок із глянцевим фінішем. Поєднує фіксацію гелю та мʼякість крему: формує зачіску, підкреслює текстуру, дарує блиск без жорсткості. Для гладких укладок і ефекту «мокрого волосся».' }
   ]
 };
 
