@@ -339,3 +339,4 @@ h2.one-line { white-space: nowrap; font-size: clamp(22px, 6vw, 46px); }
 .vol { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
 .vol-b { font: inherit; font-size: 13px; padding: 6px 12px; border-radius: 999px; border: 1px solid #c9c0ad; background: transparent; color: var(--ink); cursor: pointer; }
 .vol-b.on { background: var(--sage-d); border-color: var(--sage-d); color: #fff; }
+.prod-foot > b.prod-ask { font-size: 15px; font-weight: 600; color: var(--muted); }

@@ -12,7 +12,7 @@
   const sel = {};
   let cart = {};
   try { cart = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { cart = {}; }
-  for (const k in cart) if (!V[k]) delete cart[k];
+  for (const k in cart) if (!V[k] || V[k].o.price == null) delete cart[k];
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(cart)); } catch (e) { /* приватний режим */ } };
 
   $('#year').textContent = new Date().getFullYear();
@@ -32,8 +32,10 @@
         '<h3>' + esc(p.name) + '</h3><p class="prod-desc">' + esc(p.desc) + '</p>' +
         (multi ? '<div class="vol" role="group" aria-label="Обʼєм">' + p.opts.map((x, i) =>
           '<button type="button" class="vol-b' + (i === si ? ' on' : '') + '" data-vol="' + esc(p.id) + '" data-i="' + i + '" aria-pressed="' + (i === si) + '">' + esc(x.volume) + '</button>').join('') + '</div>' : '') +
-        '<div class="prod-foot"><b>' + grn(o.price) + '</b>' +
-        (q ? qtyCtl(k, q) : '<button class="btn sm" type="button" data-add="' + esc(k) + '">У кошик</button>') +
+        (o.price == null
+          ? '<div class="prod-foot"><b class="prod-ask">Ціну уточнюйте</b><a class="btn sm ghost" href="' + esc(C.directUrl) + '" target="_blank" rel="noopener">Запитати</a>'
+          : '<div class="prod-foot"><b>' + grn(o.price) + '</b>' +
+            (q ? qtyCtl(k, q) : '<button class="btn sm" type="button" data-add="' + esc(k) + '">У кошик</button>')) +
         '</div></div></article>';
     }).join('');
   }
