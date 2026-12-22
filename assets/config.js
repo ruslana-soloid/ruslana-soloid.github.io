@@ -110,7 +110,9 @@ window.CONFIG = {
     { id: 'dv-quickfix', name: 'The Quick Fix Circle — маска', brand: 'Davines · The Circle Chronicles', volume: '50 мл', price: 435, img: 'img/shop/davines-quick-fix-circle.jpg',
       desc: 'Маска швидкої дії (3 хвилини) з червоною глиною та гіалуроновою кислотою. Миттєво зволожує й розгладжує, розплутує волосся, робить його мʼяким, шовковистим і слухняним.' },
     { id: 'dv-spotlight', name: 'The Spotlight Circle — маска', brand: 'Davines · The Circle Chronicles', volume: '50 мл', price: 435, img: 'img/shop/davines-spotlight-circle.jpg',
-      desc: 'Маска для екстраблиску з олією моринги. Миттєво дарує сяйво й гладкість, підсилює природний чи косметичний колір, зволожує без обтяження. Ідеальна для тьмяного волосся перед важливою подією.' }
+      desc: 'Маска для екстраблиску з олією моринги. Миттєво дарує сяйво й гладкість, підсилює природний чи косметичний колір, зволожує без обтяження. Ідеальна для тьмяного волосся перед важливою подією.' },
+    { id: 'dv-restless', name: 'The Restless Circle — маска', brand: 'Davines · The Circle Chronicles', volume: '50 мл', price: 435, img: 'img/shop/davines-restless-circle.jpg',
+      desc: 'Невидима маска проти ламкості з екстрактом насіння чіа для всіх типів волосся. Додає обʼєму й еластичності, захищає від тугих резинок і затискачів. Можна носити під час тренувань і буденних справ.' }
   ]
 };
 
