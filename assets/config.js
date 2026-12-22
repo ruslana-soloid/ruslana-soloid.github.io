@@ -76,26 +76,26 @@ window.CONFIG = {
       desc: 'Стимулюючий шампунь для ослабленої шкіри голови та волосся, схильного до випадіння. Посилює мікроциркуляцію, додає силу й природний обʼєм.' },
     { id: 'dv-oi-sh', name: 'OI шампунь', brand: 'Davines', volume: '280 мл', price: 1085, img: 'img/shop/davines-oi-shampoo.jpg',
       desc: 'Делікатний шампунь для щоденного догляду всіх типів волосся. Дарує мʼякість, блиск і шовковистість; олія аннато захищає волосся від зовнішніх факторів.' },
-    { id: 'dv-momo-sh', name: 'MOMO шампунь', brand: 'Davines · Essential Haircare', volume: '250 мл', price: 946, img: 'img/shop/davines-momo-shampoo.jpg',
+    { id: 'dv-momo-sh', name: 'MOMO шампунь', brand: 'Davines · Essential Haircare', volume: '250 мл', price: 945, img: 'img/shop/davines-momo-shampoo.jpg',
       desc: 'Делікатний зволожувальний шампунь для сухого, зневодненого й тьмяного волосся. Відновлює баланс вологи без обтяження, робить волосся мʼяким, слухняним і блискучим.' },
-    { id: 'dv-solu-sh', name: 'SOLU шампунь', brand: 'Davines · Essential Haircare', volume: '250 мл', price: 946, img: 'img/shop/davines-solu-shampoo.jpg',
+    { id: 'dv-solu-sh', name: 'SOLU шампунь', brand: 'Davines · Essential Haircare', volume: '250 мл', price: 945, img: 'img/shop/davines-solu-shampoo.jpg',
       desc: 'Шампунь для інтенсивного очищення всіх типів волосся. Прибирає залишки стайлінгу, сухих шампунів і надлишок себуму, повертає свіжість і легкість. Підходить як підготовка перед процедурами чи фарбуванням.' },
-    { id: 'dv-minu-sh', name: 'MINU шампунь', brand: 'Davines · Essential Haircare', volume: '250 мл', price: 946, img: 'img/shop/davines-minu-shampoo.jpg',
+    { id: 'dv-minu-sh', name: 'MINU шампунь', brand: 'Davines · Essential Haircare', volume: '250 мл', price: 945, img: 'img/shop/davines-minu-shampoo.jpg',
       desc: 'Шампунь для фарбованого волосся: делікатно очищує, зберігає яскравість кольору й природний блиск. Захищає від тьмяності та мінералів жорсткої води, не обтяжує.' },
-    { id: 'dv-melu-sh', name: 'MELU шампунь', brand: 'Davines · Essential Haircare', volume: '250 мл', price: 946, img: 'img/shop/davines-melu-shampoo.jpg',
+    { id: 'dv-melu-sh', name: 'MELU шампунь', brand: 'Davines · Essential Haircare', volume: '250 мл', price: 945, img: 'img/shop/davines-melu-shampoo.jpg',
       desc: 'Зміцнювальний шампунь проти ламкості для довгого й пошкодженого волосся. Підтримує еластичність, робить волосся мʼяким і гладким, зменшує ламкість під час розчісування та укладки.' },
-    { id: 'dv-dede-sh', name: 'DEDE шампунь', brand: 'Davines · Essential Haircare', volume: '250 мл', price: 946, img: 'img/shop/davines-dede-shampoo.jpg',
+    { id: 'dv-dede-sh', name: 'DEDE шампунь', brand: 'Davines · Essential Haircare', volume: '250 мл', price: 945, img: 'img/shop/davines-dede-shampoo.jpg',
       desc: 'Ультрамʼякий шампунь для щоденного миття всіх типів волосся, натурального й фарбованого. Делікатно очищує, не порушуючи баланс шкіри голови, дарує мʼякість і блиск без обтяження.' },
-    { id: 'dv-nounou-sh', name: 'NOUNOU шампунь', brand: 'Davines · Essential Haircare', volume: '250 мл', price: 946, img: 'img/shop/davines-nounou-shampoo.jpg',
+    { id: 'dv-nounou-sh', name: 'NOUNOU шампунь', brand: 'Davines · Essential Haircare', volume: '250 мл', price: 945, img: 'img/shop/davines-nounou-shampoo.jpg',
       desc: 'Живильний шампунь для сухого, пошкодженого й ламкого волосся після фарбування, освітлення чи хімічних процедур. Мʼяко очищує, зберігає вологу, повертає мʼякість, гладкість і еластичність.' },
     // [УТОЧНИТИ] обʼєм і ціну SU; price: null — на сайті «Ціну уточнюйте» і кнопка в Direct.
     { id: 'dv-su-wash', name: 'SU шампунь-гель для волосся і тіла', brand: 'Davines · Essential Haircare', volume: '', price: null, img: 'img/shop/davines-su-wash.jpg',
       desc: 'Зволожувальний засіб після сонця для волосся й тіла. Мʼяко змиває сіль, хлор і сонцезахисні засоби після моря чи басейну, не пересушує, повертає свіжість і комфорт.' },
     // [УТОЧНИТИ] ціну 50 мл.
-    { id: 'dv-oi-milk', name: 'OI All In One Milk — молочко для волосся', brand: 'Davines', options: [{ volume: '135 мл', price: 1318 }, { volume: '50 мл', price: null }], img: 'img/shop/davines-oi-milk.jpg',
+    { id: 'dv-oi-milk', name: 'OI All In One Milk — молочко для волосся', brand: 'Davines', options: [{ volume: '135 мл', price: 1320 }, { volume: '50 мл', price: null }], img: 'img/shop/davines-oi-milk.jpg',
       desc: 'Універсальне незмивне молочко для всіх типів волосся: зволожує, дарує мʼякість і гладкість, полегшує розчісування. Олія аннато захищає від високих температур, додає блиску й стає основою для укладки.' },
     // [УТОЧНИТИ] ціну 50 мл.
-    { id: 'dv-oi-cond', name: 'OI кондиціонер', brand: 'Davines', options: [{ volume: '250 мл', price: 1318 }, { volume: '50 мл', price: null }], img: 'img/shop/davines-oi-conditioner.jpg',
+    { id: 'dv-oi-cond', name: 'OI кондиціонер', brand: 'Davines', options: [{ volume: '250 мл', price: 1320 }, { volume: '50 мл', price: null }], img: 'img/shop/davines-oi-conditioner.jpg',
       desc: 'Кондиціонер для мʼякості, гладкості й сяйва всіх типів волосся. Інтенсивно зволожує, полегшує розчісування, захищає від зовнішніх факторів завдяки олії аннато. Не обтяжує.' },
     // [УТОЧНИТИ] ціну 50 мл.
     { id: 'dv-oi-butter', name: 'OI Hair Butter — маска-батер', brand: 'Davines', options: [{ volume: '250 мл', price: 1550 }, { volume: '50 мл', price: null }], img: 'img/shop/davines-oi-hair-butter.jpg',
@@ -103,7 +103,7 @@ window.CONFIG = {
     // [УТОЧНИТИ] ціну 50 мл.
     { id: 'dv-oi-oil', name: 'OI Oil — олійка для волосся', brand: 'Davines', options: [{ volume: '135 мл', price: 2015 }, { volume: '50 мл', price: null }], img: 'img/shop/davines-oi-oil.jpg',
       desc: 'Легка багатофункціональна олійка для всіх типів волосся: дарує мʼякість, блиск і гладкість, прибирає пухнастість, полегшує розчісування. Захищає від зовнішніх факторів і термічного впливу, не обтяжує.' },
-    { id: 'dv-renaissance', name: 'The Renaissance Circle — маска', brand: 'Davines · The Circle Chronicles', volume: '50 мл', price: 434, img: 'img/shop/davines-renaissance-circle.jpg',
+    { id: 'dv-renaissance', name: 'The Renaissance Circle — маска', brand: 'Davines · The Circle Chronicles', volume: '50 мл', price: 435, img: 'img/shop/davines-renaissance-circle.jpg',
       desc: 'Відновлювальна маска для дуже пошкодженого волосся з жовтою глиною й маслом бабасу. Живить, повертає блиск і мʼякість. Для волосся після частої укладки феном, плойкою чи хімічних процедур.' }
   ]
 };
