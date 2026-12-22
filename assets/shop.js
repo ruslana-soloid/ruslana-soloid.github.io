@@ -5,10 +5,14 @@
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const grn = (n) => n.toLocaleString('uk-UA').replace(/\s/g, '\u00a0') + '\u00a0₴';
   const KEY = 'rs-cart-v1';
-  const P = C.products;
+  // Кожен обʼєм — окремий варіант товару: ключ кошика `${id}@${i}`.
+  const P = C.products.map(p => ({ ...p, opts: p.options && p.options.length ? p.options : [{ volume: p.volume, price: p.price }] }));
+  const V = {};
+  P.forEach(p => p.opts.forEach((o, i) => { V[p.id + '@' + i] = { p, o }; }));
+  const sel = {};
   let cart = {};
   try { cart = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { cart = {}; }
-  for (const id in cart) if (!P.some(p => p.id === id)) delete cart[id];
+  for (const k in cart) if (!V[k]) delete cart[k];
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(cart)); } catch (e) { /* приватний режим */ } };
 
   $('#year').textContent = new Date().getFullYear();
@@ -20,19 +24,22 @@
 
   function grid() {
     $('#prod-grid').innerHTML = P.map(p => {
-      const q = cart[p.id] || 0;
+      const si = sel[p.id] || 0, o = p.opts[si], k = p.id + '@' + si, q = cart[k] || 0;
+      const multi = p.opts.length > 1;
       return '<article class="prod">' +
         '<div class="prod-img">' + (p.img ? '<img src="' + esc(p.img) + '" alt="' + esc(p.name) + '" loading="lazy">' : bottle) + '</div>' +
-        '<div class="prod-body"><p class="prod-brand">' + esc(p.brand) + (p.volume ? ' · ' + esc(p.volume) : '') + '</p>' +
+        '<div class="prod-body"><p class="prod-brand">' + esc(p.brand) + (!multi && o.volume ? ' · ' + esc(o.volume) : '') + '</p>' +
         '<h3>' + esc(p.name) + '</h3><p class="prod-desc">' + esc(p.desc) + '</p>' +
-        '<div class="prod-foot"><b>' + grn(p.price) + '</b>' +
-        (q ? qtyCtl(p.id, q) : '<button class="btn sm" type="button" data-add="' + esc(p.id) + '">У кошик</button>') +
+        (multi ? '<div class="vol" role="group" aria-label="Обʼєм">' + p.opts.map((x, i) =>
+          '<button type="button" class="vol-b' + (i === si ? ' on' : '') + '" data-vol="' + esc(p.id) + '" data-i="' + i + '" aria-pressed="' + (i === si) + '">' + esc(x.volume) + '</button>').join('') + '</div>' : '') +
+        '<div class="prod-foot"><b>' + grn(o.price) + '</b>' +
+        (q ? qtyCtl(k, q) : '<button class="btn sm" type="button" data-add="' + esc(k) + '">У кошик</button>') +
         '</div></div></article>';
     }).join('');
   }
   const qtyCtl = (id, q) => '<span class="qty"><button type="button" data-dec="' + esc(id) + '" aria-label="Менше">−</button><b>' + q + '</b><button type="button" data-inc="' + esc(id) + '" aria-label="Більше">+</button></span>';
 
-  const items = () => P.filter(p => cart[p.id]).map(p => ({ id: p.id, name: p.name + (p.volume ? ', ' + p.volume : ''), price: p.price, qty: cart[p.id] }));
+  const items = () => Object.keys(V).filter(k => cart[k]).map(k => { const { p, o } = V[k]; return { id: k, name: p.name + (o.volume ? ', ' + o.volume : ''), price: o.price, qty: cart[k] }; });
   const total = () => items().reduce((a, x) => a + x.price * x.qty, 0);
 
   function cartView() {
@@ -49,6 +56,8 @@
   function setQty(id, q) { if (q <= 0) delete cart[id]; else cart[id] = Math.min(99, q); save(); grid(); cartView(); }
 
   document.addEventListener('click', (e) => {
+    const vb = e.target.closest('[data-vol]');
+    if (vb) { sel[vb.dataset.vol] = +vb.dataset.i; grid(); return; }
     const a = e.target.closest('[data-add]'), i = e.target.closest('[data-inc]'), d = e.target.closest('[data-dec]');
     if (a) setQty(a.dataset.add, 1);
     if (i) setQty(i.dataset.inc, (cart[i.dataset.inc] || 0) + 1);

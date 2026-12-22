@@ -60,16 +60,22 @@ window.CONFIG = {
 
   // МАГАЗИН ДОМАШНЬОГО ДОГЛЯДУ.
   // img — шлях до фото в папці img/shop (квадратне або вертикальне, JPG).
-  // example: true — тимчасові приклади, поки майстер не надіслала асортимент.
-  shopNote: 'Склад і ціни товарів-прикладів тимчасові: справжній асортимент зʼявиться найближчим часом.',
+  // Один обʼєм: volume + price. Кілька обʼємів: options: [{ volume, price }, …] (перший — за замовчуванням).
+  shopNote: '',
   pickup: 'Самовивіз у Дніпрі',
   products: [
-    { id: 'p1', name: 'Безсульфатний шампунь для відновлення', brand: 'Приклад', volume: '250 мл', price: 650, img: '', example: true,
-      desc: 'Мʼяко очищує, не пересушує довжину. Підходить після процедур відновлення.' },
-    { id: 'p2', name: 'Маска для пошкодженого волосся', brand: 'Приклад', volume: '200 мл', price: 820, img: '', example: true,
-      desc: 'Живить і повертає еластичність. 1–2 рази на тиждень після шампуню.' },
-    { id: 'p3', name: 'Незмивний крем-термозахист', brand: 'Приклад', volume: '150 мл', price: 590, img: '', example: true,
-      desc: 'Захищає від праски й фена до 230°, прибирає пухнастість.' }
+    { id: 'dv-calming-sh', name: 'Naturaltech CALMING шампунь', brand: 'Davines', options: [{ volume: '250 мл', price: 930 }, { volume: '100 мл', price: 620 }], img: 'img/shop/davines-calming-shampoo.jpg',
+      desc: 'Заспокійливий шампунь для чутливої шкіри голови, схильної до свербіння й подразнення. Мʼяко очищує, знімає стягнутість і повертає комфорт.' },
+    { id: 'dv-renewing-sh', name: 'Naturaltech RENEWING шампунь', brand: 'Davines', options: [{ volume: '250 мл', price: 930 }, { volume: '100 мл', price: 620 }], img: 'img/shop/davines-renewing-shampoo.jpg',
+      desc: 'Відновлювальний шампунь для всіх типів волосся: подовжує життєвий цикл волосся, робить його мʼякшим, гладким і блискучим. Без сульфатів і парабенів.' },
+    { id: 'dv-replumping-sh', name: 'Naturaltech REPLUMPING шампунь', brand: 'Davines', options: [{ volume: '250 мл', price: 930 }, { volume: '100 мл', price: 620 }], img: 'img/shop/davines-replumping-shampoo.jpg',
+      desc: 'Зволожувальний шампунь для ущільнення тонкого, ослабленого волосся, схильного до ламкості. Додає обʼєму, еластичності й полегшує розчісування.' },
+    { id: 'dv-purifying-sh', name: 'Naturaltech PURIFYING шампунь', brand: 'Davines', options: [{ volume: '250 мл', price: 930 }, { volume: '100 мл', price: 620 }], img: 'img/shop/davines-purifying-shampoo.jpg',
+      desc: 'Очищувальний шампунь проти сухої та жирної лупи. Делікатно прибирає відмерлі клітини й надлишок себуму, освіжає шкіру голови.' },
+    { id: 'dv-energizing-sh', name: 'Naturaltech ENERGIZING шампунь', brand: 'Davines', options: [{ volume: '250 мл', price: 930 }, { volume: '100 мл', price: 620 }], img: 'img/shop/davines-energizing-shampoo.jpg',
+      desc: 'Стимулюючий шампунь для ослабленої шкіри голови та волосся, схильного до випадіння. Посилює мікроциркуляцію, додає силу й природний обʼєм.' },
+    { id: 'dv-oi-sh', name: 'OI шампунь', brand: 'Davines', volume: '280 мл', price: 1085, img: 'img/shop/davines-oi-shampoo.jpg',
+      desc: 'Делікатний шампунь для щоденного догляду всіх типів волосся. Дарує мʼякість, блиск і шовковистість; олія аннато захищає волосся від зовнішніх факторів.' }
   ]
 };
 
