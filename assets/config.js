@@ -106,7 +106,9 @@ window.CONFIG = {
     { id: 'dv-renaissance', name: 'The Renaissance Circle — маска', brand: 'Davines · The Circle Chronicles', volume: '50 мл', price: 435, img: 'img/shop/davines-renaissance-circle.jpg',
       desc: 'Відновлювальна маска для дуже пошкодженого волосся з жовтою глиною й маслом бабасу. Живить, повертає блиск і мʼякість. Для волосся після частої укладки феном, плойкою чи хімічних процедур.' },
     { id: 'dv-oi-luster', name: 'OI Liquid Luster — засіб для екстраблиску', brand: 'Davines', volume: '100 мл', price: 700, img: 'img/shop/davines-oi-liquid-luster.jpg',
-      desc: 'Невагомий засіб, схожий на воду, що миттєво дарує волоссю сильний глянцевий блиск. Робить волосся мʼяким і шовковистим, полегшує розчісування, сушіння феном і укладку.' }
+      desc: 'Невагомий засіб, схожий на воду, що миттєво дарує волоссю сильний глянцевий блиск. Робить волосся мʼяким і шовковистим, полегшує розчісування, сушіння феном і укладку.' },
+    { id: 'dv-quickfix', name: 'The Quick Fix Circle — маска', brand: 'Davines · The Circle Chronicles', volume: '50 мл', price: 435, img: 'img/shop/davines-quick-fix-circle.jpg',
+      desc: 'Маска швидкої дії (3 хвилини) з червоною глиною та гіалуроновою кислотою. Миттєво зволожує й розгладжує, розплутує волосся, робить його мʼяким, шовковистим і слухняним.' }
   ]
 };
 
