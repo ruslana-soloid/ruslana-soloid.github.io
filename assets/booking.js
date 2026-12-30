@@ -31,7 +31,7 @@
   const lens = C.lengths;
   const priceText = (it) => {
     const svs = C.services.filter(s => s.item === it.id), prices = svs.map(s => s.price).filter(p => p != null);
-    return !prices.length ? 'ціну уточнюю' : Math.min(...prices) === Math.max(...prices) ? grn(prices[0]) : 'від ' + grn(Math.min(...prices));
+    return !prices.length ? 'ціну уточнюю' : (Math.min(...prices) === Math.max(...prices) && prices.length === svs.length) ? grn(prices[0]) : 'від ' + grn(Math.min(...prices));
   };
   function svcChips() {
     $('#st-svc').appendChild($('#len-box'));
@@ -66,6 +66,7 @@
       '<p class="p-desc">' + esc(it.desc || sec.note || '') + '</p>' +
       (it.desc && sec.id !== 'hair' && sec.note ? '<p class="p-desc">' + esc(sec.note) + '</p>' : '') +
       '<p class="dur">Тривалість: ' + fmtDur(it.duration) + '</p>' + rows +
+      (it.variants ? '<button type="button" class="len-help" data-lengths>Дізнайся свою довжину</button>' : '') +
       '<button class="btn" type="button" data-pick>Записатися на цю процедуру</button></div>';
     const close = () => { m.remove(); removeEventListener('keydown', onKey); };
     const onKey = (e) => { if (e.key === 'Escape') close(); };
@@ -76,6 +77,21 @@
     addEventListener('keydown', onKey);
     document.body.appendChild(m); m.querySelector('.close').focus();
   }
+  // Фото «Довжина волосся»
+  function lengthsSheet() {
+    const m = document.createElement('div'); m.className = 'sheet len-sheet';
+    m.innerHTML = '<div class="sheet-in" role="dialog" aria-modal="true" aria-label="Довжина волосся"><button class="close" type="button" aria-label="Закрити">✕</button>' +
+      '<h3>Довжина волосся</h3><img src="img/hair-lengths.jpg" alt="Схема: 1 довжина — до підборіддя, 2 — до плечей, 3 — до лопаток, 4 — нижче лопаток">' +
+      '<div class="len-list">' + lens.slice(1).map(l => '<p>' + esc(l) + '</p>').join('') + '</div>' +
+      '<p class="p-desc">Сумніваєтеся між двома довжинами? Оберіть меншу, я уточню на процедурі.</p></div>';
+    const close = () => { m.remove(); removeEventListener('keydown', onKey); };
+    const onKey = (e) => { if (e.key === 'Escape') close(); };
+    m.addEventListener('click', (e) => { if (e.target === m || e.target.closest('.close')) close(); });
+    addEventListener('keydown', onKey);
+    document.body.appendChild(m); m.querySelector('.close').focus();
+  }
+  document.addEventListener('click', (e) => { if (e.target.closest('[data-lengths]')) { e.preventDefault(); lengthsSheet(); } });
+
   $('#len-chips').addEventListener('click', (e) => { const b = e.target.closest('[data-svc]'); if (b) selectService(b.dataset.svc); });
 
   function selectItem(id) {

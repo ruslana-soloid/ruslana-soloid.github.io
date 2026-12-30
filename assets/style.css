@@ -355,3 +355,20 @@ h2.one-line { white-space: nowrap; font-size: clamp(22px, 6vw, 46px); }
 .shop-search input:focus { outline: none; border-color: var(--sage-d); box-shadow: 0 0 0 3px #6c785733; }
 .shop-empty { text-align: center; color: var(--muted); padding: 32px 8px; font-size: 16px; }
 .shop-empty a { color: var(--sage-d); }
+
+/* «Дізнайся свою довжину» */
+.len-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.len-top .len-h { margin: 0; }
+.len-help { font: inherit; font-size: 14px; font-weight: 600; color: var(--sage-d); background: transparent; border: 1px solid var(--sage-d); border-radius: 999px; padding: 6px 14px; cursor: pointer; justify-self: start; }
+.len-help::before { content: "?"; display: inline-grid; place-items: center; width: 18px; height: 18px; margin-right: 6px; border-radius: 50%; background: var(--sage-d); color: #fff; font-size: 12px; }
+.sheet-in .len-help { margin-top: 6px; }
+.len-sheet .sheet-in img { width: 100%; border-radius: 16px; display: block; }
+.len-list { display: grid; gap: 2px; font-size: 15px; }
+.len-list p { margin: 0; padding: 6px 0; border-top: 1px solid var(--line); }
+
+/* Вкладки брендів */
+.brand-tabs { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 8px; margin: 0 0 14px; }
+.brand-b { font: inherit; font-family: var(--serif, inherit); font-size: 19px; font-weight: 600; padding: 12px 10px; border-radius: 18px; border: 1px solid #c9c0ad; background: var(--card, #fff); color: var(--ink); cursor: pointer; display: grid; gap: 2px; justify-items: center; }
+.brand-b small { font-family: inherit; font-size: 12px; font-weight: 500; color: var(--muted); }
+.brand-b.on { background: var(--sage-d); border-color: var(--sage-d); color: #fff; }
+.brand-b.on small { color: #ffffffcc; }

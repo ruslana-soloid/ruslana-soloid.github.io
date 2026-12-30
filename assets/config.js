@@ -46,14 +46,15 @@ window.CONFIG = {
         desc: 'Допоможе при себорейному дерматиті, себореї, себопсоріазі, псоріазі, надлишку шкірного сала, лупі, сальних бляшках, сухості й чутливості шкіри.',
         variants: [2000, 2500, 2900, 3400, 3900] }
     ] },
-    { id: 'hair', label: 'Відновлення волосся', note: 'Ціни уточнюються. Не знаєте, що обрати? Пройдіть короткий тест.', items: [
-      { id: 'total', name: 'Тотальна реконструкція', duration: 180, desc: 'Для сильно пошкодженого, тьмяного, пористого волосся.', variants: [null, null, null, null, null] },
-      { id: 'amino', name: 'Амінокислотна реконструкція', duration: 150, desc: 'Для ламкого, тьмяного, сухого, пошкодженого волосся.', variants: [null, null, null, null, null] },
-      { id: 'butter', name: 'Butter Glow', duration: 120, desc: 'Олійне обгортання для ламкого волосся з посіченими кінчиками.', variants: [null, null, null, null, null] },
-      { id: 'botox', name: 'Холодний ботокс', duration: 150, desc: 'Для всіх типів волосся: густина, щільність, блиск, стійкість кольору.', variants: [null, null, null, null, null] },
+    { id: 'hair', label: 'Відновлення волосся', note: 'Ціна залежить від довжини та густоти волосся: вказано вартість для 1 довжини, для довшого волосся вартість уточнюю. Не знаєте, що обрати? Пройдіть короткий тест.', items: [
+      { id: 'total', name: 'Тотальна реконструкція', duration: 180, desc: 'Для сильно пошкодженого, тьмяного, пористого волосся.', variants: [null, 1800, null, null, null] },
+      { id: 'amino', name: 'Амінокислотна реконструкція', duration: 150, desc: 'Для ламкого, тьмяного, сухого, пошкодженого волосся.', variants: [null, 1600, null, null, null] },
+      { id: 'butter', name: 'Butter Glow', duration: 120, desc: 'Олійне обгортання для ламкого волосся з посіченими кінчиками.', variants: [null, 1500, null, null, null] },
+      { id: 'botox', name: 'Холодний ботокс', duration: 150, desc: 'Для всіх типів волосся: густина, щільність, блиск, стійкість кольору.', variants: [null, 1800, null, null, null] },
+      { id: 'botox-smooth', name: 'Холодний ботокс з розгладженням', duration: 150, desc: 'Холодний ботокс із додатковим розгладженням: густина, блиск і гладкість без пухнастості.', variants: [null, 1900, null, null, null] }, // [УТОЧНИТИ] тривалість і опис
       { id: 'smooth', name: 'Smooth Control', duration: 150, desc: 'Контроль пухнастості без шкоди для структури волосся.', variants: [null, null, null, null, null] },
-      { id: 'boost', name: 'Active Boost', duration: 120, desc: 'SPA-кератин для сухого та пошкодженого волосся.', variants: [null, null, null, null, null] },
-      { id: 'molecular', name: 'Molecular Cocktail', duration: 120, desc: 'Detox-догляд, особливо для блондинок: виводить залишки важких металів.', variants: [null, null, null, null, null] },
+      { id: 'boost', name: 'Active Boost', duration: 120, desc: 'SPA-кератин для сухого та пошкодженого волосся.', variants: [null, 1600, null, null, null] },
+      { id: 'molecular', name: 'Molecular Cocktail', duration: 120, desc: 'Detox-догляд, особливо для блондинок: виводить залишки важких металів.', variants: [null, 1800, null, null, null] },
       { id: 'choco', name: 'Шоколадне обгортання', duration: 90, desc: 'Пʼять олій для кучерявого, пористого й сухого волосся.', variants: [null, null, null, null, null] }
     ] }
   ],
@@ -64,6 +65,12 @@ window.CONFIG = {
   shopNote: '',
   pickup: 'Самовивіз у Дніпрі',
   // Вкладки магазину. У товару cat: 'shampoo' або кілька: ['heat', 'leave'].
+  // Бренди-вкладки (бренд товару береться з поля brand до «·»). Вкладка з’являється, коли в бренді є товари.
+  shopBrands: [
+    { id: 'medavita', name: 'Medavita' },
+    { id: 'davines', name: 'Davines' },
+    { id: 'fullforce', name: 'Full Force' }
+  ],
   shopCats: [
     { id: 'shampoo', name: 'Шампуні' },
     { id: 'balm', name: 'Бальзами' },
@@ -333,3 +340,10 @@ window.CONFIG = {
     {"id": "md-385", "cat": ["leave"], "name": "Blondie All Blondes No Breakage Serum", "brand": "Medavita · Blondie", "options": [{"volume": "150 мл", "price": 1650}, {"volume": "50 мл", "price": 600}], "img": "img/shop/medavita-385.jpg", "desc": "Зміцнювальна сироватка проти ламкості для типів білявого волосся. Живить, зволожує та захищає волосся від UVA/UVB сонячних променів та окиснення. Ідеально підходить для тонкого і нормального, виснаженого і дуже пошкодженого білявого волосся."}
   ]
 };
+
+// Плоский список процедур для запису (кожна довжина — окремий варіант). Не редагувати.
+window.CONFIG.services = window.CONFIG.sections.flatMap(sec => sec.items.flatMap(it => {
+  if (!it.variants) return [{ id: it.id, item: it.id, cat: sec.label, name: it.name, price: it.price, duration: it.duration }];
+  return it.variants.map((p, i) => ({ id: it.id + '-' + i, item: it.id, cat: sec.label, name: it.name + ' · ' + window.CONFIG.lengths[i], variant: window.CONFIG.lengths[i], price: p, duration: it.duration }))
+    .filter((s, i) => sec.id === 'scalp' || i > 0); // «Чоловіки» — лише для процедур шкіри голови
+}));

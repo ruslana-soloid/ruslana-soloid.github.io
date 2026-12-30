@@ -22,14 +22,32 @@
   // Заглушка фото: флакон у кольорах сайту
   const bottle = '<svg viewBox="0 0 120 150" aria-hidden="true"><ellipse cx="60" cy="140" rx="34" ry="6" fill="#00000018"/><rect x="34" y="44" width="52" height="94" rx="14" fill="#f3ece0"/><rect x="34" y="44" width="16" height="94" rx="8" fill="#ffffff80"/><rect x="48" y="22" width="24" height="24" rx="4" fill="#6c7857"/><rect x="44" y="78" width="32" height="28" rx="3" fill="#95a178"/></svg>';
 
-  // Вкладки категорій
-  const CATS = (C.shopCats || []).filter(c => P.some(p => [].concat(p.cat || []).includes(c.id)));
-  let curCat = 'all';
-  try { const h = decodeURIComponent(location.hash.slice(1)); if (CATS.some(c => c.id === h)) curCat = h; } catch (e) { /* ігноруємо */ }
+  // Вкладки: спочатку бренд, у ньому — тип засобу. Пошук іде по всіх брендах.
+  const brandOf = (p) => norm0(String(p.brand || '').split('·')[0]);
+  function norm0(s) { return String(s).toLowerCase().replace(/[^a-z0-9а-яіїєґ]+/g, ''); }
+  const BRANDS = (C.shopBrands || []).filter(b => P.some(p => brandOf(p) === b.id));
+  const CATS_ALL = C.shopCats || [];
+  let curBrand = BRANDS.length ? BRANDS[0].id : 'all', curCat = 'all';
+  try {
+    const [hb, hc] = decodeURIComponent(location.hash.slice(1)).split('/');
+    if (BRANDS.some(b => b.id === hb)) curBrand = hb;
+    if (hc && CATS_ALL.some(c => c.id === hc)) curCat = hc;
+  } catch (e) { /* ігноруємо */ }
+  const inBrand = (p) => curBrand === 'all' || brandOf(p) === curBrand;
+  const catsOf = () => CATS_ALL.filter(c => P.some(p => inBrand(p) && [].concat(p.cat || []).includes(c.id)));
+  const setHash = () => { try { history.replaceState(null, '', location.pathname + '#' + curBrand + (curCat !== 'all' ? '/' + curCat : '')); } catch (x) { /* file:// */ } };
   function tabs() {
+    const searching = !!(typeof query !== 'undefined' && query.trim());
+    const bt = $('#brand-tabs');
+    if (bt) {
+      bt.hidden = BRANDS.length < 2;
+      bt.innerHTML = BRANDS.map(b => '<button type="button" role="tab" class="brand-b' + (!searching && b.id === curBrand ? ' on' : '') + '" aria-selected="' + (!searching && b.id === curBrand) + '" data-brand="' + esc(b.id) + '">' + esc(b.name) + '<small>' + P.filter(p => brandOf(p) === b.id).length + '</small></button>').join('');
+    }
     const el = $('#cat-tabs'); if (!el) return;
-    el.hidden = !CATS.length;
-    el.innerHTML = [{ id: 'all', name: 'Усі' }].concat(CATS).map(c =>
+    const cats = catsOf();
+    if (curCat !== 'all' && !cats.some(c => c.id === curCat)) curCat = 'all';
+    el.hidden = searching || !cats.length;
+    el.innerHTML = [{ id: 'all', name: 'Усі' }].concat(cats).map(c =>
       '<button type="button" role="tab" class="cat-b' + (c.id === curCat ? ' on' : '') + '" aria-selected="' + (c.id === curCat) + '" data-cat="' + esc(c.id) + '">' + esc(c.name) + '</button>').join('');
   }
   const inCat = (p) => curCat === 'all' || [].concat(p.cat || []).includes(curCat);
@@ -38,7 +56,7 @@
   const TR = { а:'a',б:'b',в:'v',г:'h',ґ:'g',д:'d',е:'e',є:'ie',ж:'zh',з:'z',и:'y',і:'i',ї:'i',й:'i',к:'k',л:'l',м:'m',н:'n',о:'o',п:'p',р:'r',с:'s',т:'t',у:'u',ф:'f',х:'kh',ц:'ts',ч:'ch',ш:'sh',щ:'shch',ь:'',ю:'iu',я:'ia',ы:'y',э:'e',ё:'e',ъ:'' };
   const norm = (s) => String(s || '').toLowerCase().replace(/[ʼ'’`"«»]/g, '').replace(/[^0-9a-zа-яіїєґёыэъ]+/g, ' ').trim();
   const lat = (s) => s.replace(/[а-яіїєґёыэъ]/g, ch => TR[ch] ?? ch).replace(/kh/g, 'h').replace(/y/g, 'i');
-  const catName = (id) => (CATS.find(c => c.id === id) || {}).name || '';
+  const catName = (id) => (CATS_ALL.find(c => c.id === id) || {}).name || '';
   P.forEach(p => {
     const t = norm([p.name, p.brand, p.desc, p.opts.map(o => o.volume).join(' '), [].concat(p.cat || []).map(catName).join(' ')].join(' '));
     p._q = ' ' + t + ' ' + lat(t);
@@ -50,7 +68,7 @@
   const inQuery = (p) => words().every(w => p._q.includes(' ' + w) || p._q.includes(' ' + lat(w)));
 
   function grid() {
-    const list = P.filter(p => inCat(p) && inQuery(p));
+    const list = query.trim() ? P.filter(inQuery) : P.filter(p => inBrand(p) && inCat(p));
     const em = $('#shop-empty');
     if (em) {
       em.hidden = !!list.length;
@@ -92,7 +110,9 @@
 
   document.addEventListener('click', (e) => {
     const cb = e.target.closest('[data-cat]');
-    if (cb) { curCat = cb.dataset.cat; try { history.replaceState(null, '', curCat === 'all' ? location.pathname : '#' + curCat); } catch (x) { /* file:// */ } tabs(); grid(); return; }
+    if (cb) { curCat = cb.dataset.cat; setHash(); tabs(); grid(); return; }
+    const bb = e.target.closest('[data-brand]');
+    if (bb) { curBrand = bb.dataset.brand; curCat = 'all'; if (query) { query = ''; const q = $('#shop-q'); if (q) q.value = ''; } setHash(); tabs(); grid(); return; }
     const vb = e.target.closest('[data-vol]');
     if (vb) { sel[vb.dataset.vol] = +vb.dataset.i; grid(); return; }
     const a = e.target.closest('[data-add]'), i = e.target.closest('[data-inc]'), d = e.target.closest('[data-dec]');
@@ -131,8 +151,7 @@
   const qi = $('#shop-q');
   if (qi) qi.addEventListener('input', () => {
     query = qi.value;
-    if (query.trim() && curCat !== 'all') { curCat = 'all'; try { history.replaceState(null, '', location.pathname); } catch (x) { /* file:// */ } tabs(); }
-    grid();
+    tabs(); grid();
   });
 
   tabs(); grid(); cartView();
