@@ -11,6 +11,13 @@
  *   NOTIFY_EMAIL     — куди слати листи про записи й замовлення (необовʼязково, за замовчуванням власник)
  *   TG_TOKEN, TG_CHAT — бот і чат Telegram для сповіщень (необовʼязково)
  *   CALENDAR_ID      — ID календаря для записів (необовʼязково, за замовчуванням основний)
+ *   WORK_WORDS       — слова на початку назви події, які означають «я працюю» (за замовчуванням: Робота,Працюю,Прийом,Вікно)
+ *
+ * Синхронізація з Google Календарем (в обидва боки):
+ *   • подія «Робота 10:00–18:00» у календарі → ці години відкриваються для запису на сайті;
+ *   • будь-яка інша подія (особиста справа, «Відпустка» на весь день) → цей час на сайті зайнятий;
+ *   • запис із сайту → подія в календарі; видалили подію в календарі → запис скасовано, час знову вільний;
+ *     перенесли подію в календарі → запис переноситься на новий час.
  *   ORDERS_TO_CALENDAR — 'true', щоб замовлення теж зʼявлялися в календарі подією на день замовлення
  */
 
@@ -93,13 +100,76 @@ function nowKyiv() { const d = new Date(); return { date: Utilities.formatDate(d
 function addDays(ds, n) { const d = new Date(ds + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); }
 function overlaps(s, e, b) { return s < toMin(b.end) + RULES.buffer && toMin(b.start) < e + RULES.buffer; }
 
+// ---------- Google Календар ----------
+function calendar() {
+  const id = PROPS.getProperty('CALENDAR_ID');
+  return id ? CalendarApp.getCalendarById(id) : CalendarApp.getDefaultCalendar();
+}
+function workWords() {
+  return (PROPS.getProperty('WORK_WORDS') || 'Робота,Працюю,Прийом,Вікно').split(',').map(w => w.trim().toLowerCase()).filter(Boolean);
+}
+// Читає календар на горизонт запису: робочі вікна, зайнятий час, і звіряє записи сайту з подіями.
+// Результат кешується на 60 с, щоб сайт відкривався швидко.
+function calSync(force) {
+  const cache = CacheService.getScriptCache();
+  if (!force) { const c = cache.get('cal'); if (c) return JSON.parse(c); }
+  const res = { windows: [], busy: [] };
+  try {
+    const today = nowKyiv().date, from = new Date(today + 'T00:00:00Z'), to = new Date(addDays(today, RULES.horizonDays + 1) + 'T23:59:00Z');
+    from.setUTCHours(from.getUTCHours() - 3);
+    const evs = calendar().getEvents(from, to), words = workWords(), byId = {};
+    const fmt = (d, f) => Utilities.formatDate(d, TZ, f);
+    evs.forEach(ev => {
+      const eid = ev.getId(); byId[eid] = ev;
+      const title = String(ev.getTitle() || '').trim().toLowerCase();
+      const isWork = words.some(w => title.indexOf(w) === 0);
+      // день за днем (подія може тривати кілька днів)
+      let ds = ev.isAllDayEvent() ? fmt(ev.getAllDayStartDate(), 'yyyy-MM-dd') : fmt(ev.getStartTime(), 'yyyy-MM-dd');
+      const endD = ev.isAllDayEvent() ? addDays(fmt(ev.getAllDayEndDate(), 'yyyy-MM-dd'), -1) : fmt(new Date(ev.getEndTime().getTime() - 60000), 'yyyy-MM-dd');
+      for (let n = 0; ds <= endD && n < 62; n++, ds = addDays(ds, 1)) {
+        let s = 0, e = 24 * 60;
+        if (!ev.isAllDayEvent()) {
+          if (ds === fmt(ev.getStartTime(), 'yyyy-MM-dd')) s = toMin(fmt(ev.getStartTime(), 'HH:mm'));
+          if (ds === fmt(ev.getEndTime(), 'yyyy-MM-dd')) e = toMin(fmt(ev.getEndTime(), 'HH:mm'));
+        }
+        if (e <= s) continue;
+        if (isWork) { if (!ev.isAllDayEvent()) res.windows.push({ id: 'cal-' + n + '-' + eid, date: ds, start: toHM(s), end: toHM(Math.min(e, 23 * 60 + 59)), source: 'calendar' }); }
+        else res.busy.push({ date: ds, start: toHM(s), end: toHM(Math.min(e, 23 * 60 + 59)), _eid: eid });
+      }
+    });
+    // Звірка записів сайту з календарем
+    const siteIds = {};
+    rows('bookings').forEach(b => {
+      if (!b.eventId) return;
+      siteIds[b.eventId] = 1;
+      if (b.status === 'cancelled' || b.date < today) return;
+      const ev = byId[b.eventId];
+      if (!ev) { // подію видалили в календарі → скасовуємо запис
+        try { const again = CalendarApp.getEventById(b.eventId); if (again) return; } catch (err) { /* немає */ }
+        update('bookings', b._row, { status: 'cancelled' });
+        return;
+      }
+      const d = fmt(ev.getStartTime(), 'yyyy-MM-dd'), st = fmt(ev.getStartTime(), 'HH:mm'), en = fmt(ev.getEndTime(), 'HH:mm');
+      if (d !== b.date || st !== b.start || en !== b.end) update('bookings', b._row, { date: d, start: st, end: en });
+    });
+    res.busy = res.busy.filter(x => !siteIds[x._eid]).map(x => ({ date: x.date, start: x.start, end: x.end }));
+    res.ok = true;
+  } catch (err) { res.error = String(err.message || err); }
+  try { cache.put('cal', JSON.stringify(res), 60); } catch (err) { /* завеликий — без кешу */ }
+  return res;
+}
+function calReset() { try { CacheService.getScriptCache().remove('cal'); } catch (err) { /* ок */ } }
+function allWindows() { return rows('windows').map(w => Object.assign({}, w, { source: 'site' })).concat(calSync().windows); }
+function busyList() { return rows('bookings').filter(b => b.status !== 'cancelled').concat(calSync().busy); }
+
 // ---------- Публічне ----------
 function availability() {
   const today = nowKyiv().date, last = addDays(today, RULES.horizonDays);
+  const cal = calSync();
   return {
     ok: true,
-    windows: rows('windows').filter(w => w.date >= today && w.date <= last).map(w => ({ date: w.date, start: w.start, end: w.end })),
-    bookings: rows('bookings').filter(b => b.status !== 'cancelled' && b.date >= today).map(b => ({ date: b.date, start: b.start, end: b.end })),
+    windows: allWindows().filter(w => w.date >= today && w.date <= last).map(w => ({ date: w.date, start: w.start, end: w.end })),
+    bookings: busyList().filter(b => b.date >= today).map(b => ({ date: b.date, start: b.start, end: b.end })),
     photos: publicPhotos()
   };
 }
@@ -117,12 +187,14 @@ function book(b, byAdmin) {
   const s = toMin(p.start), e = s + p.duration, now = nowKyiv();
   if (!(byAdmin && b.force)) {
     if (p.date < now.date || (p.date === now.date && s < now.min + (byAdmin ? 0 : RULES.minNoticeMin))) return { ok: false, error: 'Цей час уже минув.' };
-    const inWin = rows('windows').some(w => w.date === p.date && toMin(w.start) <= s && e <= toMin(w.end));
+    calSync(true);
+    const inWin = allWindows().some(w => w.date === p.date && toMin(w.start) <= s && e <= toMin(w.end));
     if (!inWin && !byAdmin) return { ok: false, error: 'На цей час майстер не працює.' };
-    if (rows('bookings').some(x => x.date === p.date && x.status !== 'cancelled' && overlaps(s, e, x))) return { ok: false, error: 'Цей час щойно зайняли. Оберіть, будь ласка, інший.' };
+    if (busyList().some(x => x.date === p.date && overlaps(s, e, x))) return { ok: false, error: 'Цей час щойно зайняли. Оберіть, будь ласка, інший.' };
   }
   const rec = Object.assign(p, { id: uid(), end: toHM(e), status: 'active', created: new Date().toISOString() });
   rec.eventId = calendarEvent(rec);
+  calReset();
   append('bookings', rec);
   if (!byAdmin) notify('Новий запис: ' + rec.service,
     rec.name + ', ' + rec.phone + (rec.contact ? ', ' + rec.contact : '') + '\n' + rec.date + ' ' + rec.start + '–' + rec.end + '\n' + rec.service + (rec.comment ? '\nКоментар: ' + rec.comment : ''));
@@ -131,8 +203,7 @@ function book(b, byAdmin) {
 
 function calendarEvent(r) {
   try {
-    const id = PROPS.getProperty('CALENDAR_ID');
-    const cal = id ? CalendarApp.getCalendarById(id) : CalendarApp.getDefaultCalendar();
+    const cal = calendar();
     const [y, m, d] = r.date.split('-').map(Number), s = toMin(r.start), e = toMin(r.end);
     const start = new Date(Date.UTC(y, m - 1, d, 0, 0)), end = new Date(start);
     // час Києва → UTC з урахуванням літнього/зимового часу
@@ -183,12 +254,14 @@ function adminAction(b) {
       if (/^\d{4}-\d{2}-\d{2}$/.test(w.date) && toMin(w.end) > toMin(w.start)) append('windows', { id: uid(), date: w.date, start: w.start, end: w.end });
     });
   } else if (a === 'deleteWindow') {
+    if (String(b.id).indexOf('cal-') === 0) return { ok: false, error: 'Це вікно з Google Календаря — змініть або видаліть подію там.' };
     const w = rows('windows').find(x => x.id === b.id); if (w) sheet('windows').deleteRow(w._row);
   } else if (a === 'cancelBooking') {
     const x = rows('bookings').find(r => r.id === b.id);
     if (x) {
       update('bookings', x._row, { status: 'cancelled' });
       try { if (x.eventId) { const ev = CalendarApp.getEventById(x.eventId); if (ev) ev.deleteEvent(); } } catch (err) { /* подію вже видалено */ }
+      calReset();
     }
   } else if (a === 'addBooking') {
     const r = book(b, true); if (!r.ok) return r;
@@ -213,13 +286,16 @@ function adminAction(b) {
     const list = rows('photos').filter(p => p.place === 'works').sort((x, y) => x.order - y.order);
     const i = list.findIndex(p => p.id === b.id), j = i + (b.dir < 0 ? -1 : 1);
     if (i >= 0 && list[j]) { update('photos', list[i]._row, { order: list[j].order }); update('photos', list[j]._row, { order: list[i].order }); }
-  } else if (a !== 'adminList') {
+  } else if (a === 'adminList') {
+    calSync(true);
+  } else {
     return { ok: false, error: 'Невідома дія' };
   }
   const from = addDays(nowKyiv().date, -30);
   return {
     ok: true,
-    windows: rows('windows').filter(w => w.date >= from).map(strip),
+    windows: allWindows().filter(w => w.date >= from).map(strip),
+    calendar: (() => { const c = calSync(); return { ok: !!c.ok, error: c.error || '' }; })(),
     bookings: rows('bookings').filter(x => x.date >= from).map(strip),
     photos: publicPhotos(),
     orders: rows('orders').slice(-200).map(o => { const c = strip(o); try { c.items = JSON.parse(o.items); } catch (err) { c.items = []; } c.total = +o.total || 0; return c; })
@@ -244,7 +320,7 @@ function publicPhotos() {
 // Запустіть один раз вручну: створить аркуші й попросить дозволи.
 function setup() {
   Object.keys(SHEETS).forEach(sheet);
-  CalendarApp.getDefaultCalendar();
+  calendar().getEvents(new Date(), new Date(Date.now() + 86400000));
   photoFolder();
   MailApp.getRemainingDailyQuota();
 }
