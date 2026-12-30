@@ -16,6 +16,24 @@
 
   // ---------- Контакти з config.js ----------
   document.querySelectorAll('[data-address]').forEach(e => e.textContent = place);
+  document.querySelectorAll('[data-city]').forEach(e => e.textContent = C.city);
+  document.querySelectorAll('[data-address-note]').forEach(e => { e.textContent = C.addressNote || ''; e.hidden = !C.addressNote; });
+  document.querySelectorAll('[data-route]').forEach(e => { e.hidden = !C.routeVideo; });
+  // Відео «Як пройти»
+  function routeSheet() {
+    const m = document.createElement('div'); m.className = 'sheet route-sheet';
+    m.innerHTML = '<div class="sheet-in" role="dialog" aria-modal="true" aria-label="Як пройти"><button class="close" type="button" aria-label="Закрити">✕</button>' +
+      '<h3>Як пройти</h3><p class="p-desc">' + esc(place) + (C.addressNote ? ' · ' + esc(C.addressNote) : '') + '</p>' +
+      '<video src="' + esc(C.routeVideo) + '"' + (C.routePoster ? ' poster="' + esc(C.routePoster) + '"' : '') + ' controls playsinline preload="metadata"></video>' +
+      '<p class="p-desc">Коли будете на місці, напишіть або зателефонуйте мені, і я вас зустріну.</p>' +
+      (C.mapUrl ? '<a class="btn" href="' + esc(C.mapUrl) + '" target="_blank" rel="noopener">Відкрити на карті</a>' : '') + '</div>';
+    const close = () => { m.remove(); removeEventListener('keydown', onKey); };
+    const onKey = (e) => { if (e.key === 'Escape') close(); };
+    m.addEventListener('click', (e) => { if (e.target === m || e.target.closest('.close')) close(); });
+    addEventListener('keydown', onKey);
+    document.body.appendChild(m); m.querySelector('.close').focus();
+  }
+  document.addEventListener('click', (e) => { if (e.target.closest('[data-route]')) { e.preventDefault(); routeSheet(); } });
   document.querySelectorAll('[data-map]').forEach(e => { if (C.mapUrl) e.href = C.mapUrl; else e.removeAttribute('href'); });
   document.querySelectorAll('[data-phone]').forEach(e => { if (!C.phone) { e.parentElement.hidden = true; return; } e.textContent = C.phone; e.href = 'tel:' + C.phone.replace(/[^\d+]/g, ''); });
   document.querySelectorAll('[data-ig]').forEach(e => { e.textContent = '@' + C.instagram; e.href = 'https://www.instagram.com/' + C.instagram + '/'; });
@@ -210,7 +228,9 @@
     steps.forEach(s => $(s).hidden = true);
     $('#done').hidden = false;
     $('#done-text').innerHTML = '<b>' + esc(p.service) + '</b><br>' + fmtDateLong(p.date) + ', ' + p.start + '–' + S.toHM(S.toMin(p.start) + p.duration) +
-      '<br>' + esc(place) + '<br><br>Руслана звʼяжеться з вами для підтвердження.';
+      '<br>' + esc(place) + (C.addressNote ? ', ' + esc(C.addressNote) : '') +
+      (C.routeVideo ? '<br><button type="button" class="route-b" data-route>▶ Як пройти: відео</button>' : '') +
+      '<br><br>Руслана звʼяжеться з вами для підтвердження.';
     $('#ics').href = icsLink(p);
     $('#bk').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }

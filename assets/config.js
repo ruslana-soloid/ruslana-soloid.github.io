@@ -13,8 +13,11 @@ window.CONFIG = {
   master: 'Руслана Солоід',
   role: 'трихореабілітолог',
   city: 'Дніпро',
-  address: '',            // [УТОЧНИТИ] адреса студії; якщо порожньо — показується лише місто
-  mapUrl: '',
+  address: 'вул. Володимира Мосаковського, 7',
+  addressNote: 'ЖК IQ house, 2 поверх',
+  mapUrl: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('вулиця Володимира Мосаковського 7, Дніпро'),
+  routeVideo: 'video/route.mp4',   // відео «Як пройти»; порожньо — кнопка не показується
+  routePoster: 'img/route-poster.jpg',
   phone: '',              // [УТОЧНИТИ] якщо порожньо — рядок не показується
   instagram: 'ruslana.soloid',
   directUrl: 'https://ig.me/m/ruslana.soloid',

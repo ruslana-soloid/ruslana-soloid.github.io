@@ -372,3 +372,9 @@ h2.one-line { white-space: nowrap; font-size: clamp(22px, 6vw, 46px); }
 .brand-b small { font-family: inherit; font-size: 12px; font-weight: 500; color: var(--muted); }
 .brand-b.on { background: var(--sage-d); border-color: var(--sage-d); color: #fff; }
 .brand-b.on small { color: #ffffffcc; }
+
+/* Адреса і відео «Як пройти» */
+.addr-note { display: block; font-size: 14px; color: var(--muted); margin-top: 2px; }
+.route-b { font: inherit; font-size: 14px; font-weight: 600; color: var(--sage-d); background: transparent; border: 1px solid var(--sage-d); border-radius: 999px; padding: 7px 14px; margin-top: 10px; cursor: pointer; }
+.route-b:hover { background: var(--sage-d); color: #fff; }
+.route-sheet video { width: 100%; max-height: 62vh; border-radius: 16px; background: #000; display: block; }
